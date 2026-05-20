@@ -4,8 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/constants/app_colors.dart';
-import '../../../domain/logics/auth/login_logic.dart';
-import '../../../domain/providers/auth/login_provider.dart';
+import '../../../domain/states/auth/auth_state.dart';
+import '../../../domain/usecases/auth/rest_auth_uc.dart';
 
 
 class _SocialDivider extends StatelessWidget {
@@ -53,7 +53,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
-    await ref.read(loginLogicProvider).login(
+    await ref.read(restAuthUCProvider.notifier).login(
           email: _emailController.text.trim(),
           password: _passwordController.text,
         );
@@ -61,10 +61,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    final logic = ref.watch(loginLogicProvider);
+    final authAsync = ref.watch(restAuthUCProvider);
+    final auth = authAsync.value;
 
-    ref.listen<LoginLogic>(loginLogicProvider, (_, next) {
-      if (next.status == LoginStatus.success) {
+    ref.listen<AsyncValue<AuthState>>(restAuthUCProvider, (_, next) {
+      if (next.value?.isAuthenticated == true) {
         // TODO: navigate with GoRouter once routing is set up
       }
     });
@@ -129,11 +130,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             validator: (v) =>
                                 v == null || v.length < 6 ? 'Mínimo 6 caracteres' : null,
                           ),
-                          if (logic.errorMessage != null)
+                          if (auth?.errorMessage != null)
                             SizedBox(
                               width: double.infinity,
                               child: Text(
-                                logic.errorMessage!,
+                                auth!.errorMessage!,
                                 style: TextStyle(color: Theme.of(context).colorScheme.error),
                                 textAlign: TextAlign.center,
                               ),
@@ -141,8 +142,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           SizedBox(
                             width: double.infinity,
                             child: FilledButton(
-                              onPressed: logic.isLoading ? null : _submit,
-                              child: logic.isLoading
+                              onPressed: (auth?.isLoading ?? false) ? null : _submit,
+                              child: (auth?.isLoading ?? false)
                                   ? const SizedBox.square(
                                       dimension: 20,
                                       child: CircularProgressIndicator(

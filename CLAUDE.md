@@ -58,50 +58,102 @@ flutter test
 - **lib/data/**: Data layer
   - `datasources/remote/` — API data sources
   - `datasources/local/` — SQLite, device info, local data sources
-  - `entities/` — Raw API response models
+  - `entities/` — Raw API response models (DTOs)
   - `mappers/` — Conversion between entities and domain models
   - `repositories/` — Repository implementations
+
+#### DTO standard (`data/entities/`)
+Every DTO must follow this exact format — no exceptions:
+
+```dart
+import 'package:json_annotation/json_annotation.dart';
+
+part '<file_name>.g.dart';
+
+@JsonSerializable(explicitToJson: true)
+class <Name>DTO {
+  @JsonKey(name: 'json_field')
+  Type? field;
+  // ... all fields nullable with explicit @JsonKey
+
+  <Name>DTO({this.field, ...});
+
+  factory <Name>DTO.fromJson(Map<String, dynamic> json) =>
+      _$<Name>DTOFromJson(json);
+
+  Map<String, dynamic> toJson() => _$<Name>DTOToJson(this);
+}
+```
+
+Rules:
+1. All fields are **nullable** (`Type?`) — DTOs mirror raw API responses which may have missing keys
+2. Every field has an explicit `@JsonKey(name: '...')` mapping the exact JSON key name
+3. `@JsonSerializable(explicitToJson: true)` — required for nested DTOs to serialize correctly
+4. Run `dart run build_runner build` after creating or modifying any DTO
 - **lib/domain/**: Business logic layer
   - `interfaces/` — Repository and service contracts
-  - `logics/` — Business logic implementations
-  - `models/` — Domain models (business objects)
-  - `providers/` — Feature-scoped Riverpod providers
+  - `logics/` — Stateless business logic classes, grouped by feature (e.g. `Auth` with login/logout/register/getProfile)
+  - `states/` — State models per feature (e.g. `AuthState`, `AuthStatus`)
+  - `usecases/` — Riverpod UC providers, one file per feature (`<Name>UC`)
   - `validators/` — Business rule validation
 - **lib/generated/**: Auto-generated internationalization files
 
 ### State Management
-- Uses **Riverpod** as the primary state management solution
-- Providers are defined in `lib/domain/providers/` and follow the pattern `[feature]_provider.dart`
-- Code generation with `riverpod_annotation` and `riverpod_generator`
+- Uses **Riverpod** with code generation (`riverpod_annotation` + `riverpod_generator`)
+- **Providers live exclusively in `lib/domain/usecases/`**
 
-#### ChangeNotifier Integration with Riverpod
-For business logic classes that extend `ChangeNotifier` (e.g., `ItemsLogicImpl`, `InboundLogicImpl`), use `NotifierProvider` with an explicit listener pattern:
+#### UseCase (UC) pattern
+Each feature gets one UC file:
 
 ```dart
-final itemsLogicProvider = NotifierProvider<_ItemsLogicNotifier, ItemsLogicImpl>(_ItemsLogicNotifier.new);
+// domain/usecases/auth/rest_auth_uc.dart
+part 'rest_auth_uc.g.dart';
 
-class _ItemsLogicNotifier extends Notifier<ItemsLogicImpl> {
-  static ItemsLogicImpl? _instance;
+@Riverpod(keepAlive: true)
+class RestAuthUC extends _$RestAuthUC {
+  late final Auth _auth;
 
   @override
-  ItemsLogicImpl build() {
-    _instance ??= ItemsLogicImpl();
+  Future<AuthState> build() async {
+    _auth = Auth(AuthAdapter(http.Client(), _baseUrl));
+    return AuthState.initial();
+  }
 
-    // Listen to ChangeNotifier changes and update Riverpod state
-    _instance?.addListener(() {
-      state = _instance!; // Force Riverpod to notify listeners
-    });
-
-    return _instance!;
+  Future<void> login({required String email, required String password}) async {
+    state = AsyncData(AuthState.loading());
+    try {
+      final token = await _auth.login(email: email, password: password);
+      state = AsyncData(AuthState(status: AuthStatus.authenticated, authToken: token));
+    } on HttpException catch (e) {
+      state = AsyncData(AuthState.error('...'));
+    } catch (_) {
+      state = AsyncData(AuthState.error('Sin conexión.'));
+    }
   }
 }
 ```
 
-This pattern ensures:
-1. Singleton instance persists across widget rebuilds
-2. When `ItemsLogicImpl.notifyListeners()` is called, the listener updates Riverpod state
-3. Widgets using `ref.watch(itemsLogicProvider)` rebuild automatically
-4. Real-time UI updates during async operations (e.g., `fetchCount`/`totalItems` progress)
+Rules:
+1. Class name: `<Feature>UC` — file: `rest_<feature>_uc.dart` + `part 'rest_<feature>_uc.g.dart'`
+2. `@Riverpod(keepAlive: true)` for session-scoped state; `@riverpod` for screen-scoped
+3. `build()` returns only the initial state — no side effects
+4. Errors stay as `AsyncData(FeatureState.error(...))` — never `AsyncError`
+5. Run `dart run build_runner build` after creating or modifying a UC
+
+#### Logic classes (`domain/logics/`)
+Stateless classes that perform business operations. Call adapters, return data or throw `HttpException`. No state management.
+
+```dart
+class Auth {
+  Future<String> login({required String email, required String password}) async { ... }
+  Future<void> logout(String token) async { ... }
+  Future<UserProfileDTO> register({...}) async { ... }
+  Future<UserProfileDTO> getProfile(String token) async { ... }
+}
+```
+
+#### State models (`domain/states/`)
+Each state file contains an enum `<Feature>Status` (with at minimum `initial, loading, error`) and a state class with `copyWith`, factory constructors, and boolean getters. UC state is always `AsyncValue<FeatureState>`.
 
 ### Database
 - **SQLite** via `sqflite` for local data storage
