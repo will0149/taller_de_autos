@@ -50,12 +50,18 @@ class RestAuthUC extends _$RestAuthUC {
   Future<void> register({
     required String email,
     required String password,
-    required String name,
+    required String firstName,
+    required String alias,
   }) async {
     state = AsyncData(AuthState.loading());
     try {
-      await _auth.register(email: email, password: password, name: name);
-      state = AsyncData(AuthState.unauthenticated());
+      await _auth.register(
+        email: email,
+        password: password,
+        firstName: firstName,
+        alias: alias,
+      );
+      state = AsyncData(AuthState.registered());
     } on HttpException catch (e) {
       final message = e.statusCode == 409
           ? 'Este correo ya está registrado'

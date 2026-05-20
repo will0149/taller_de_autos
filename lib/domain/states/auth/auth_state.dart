@@ -1,6 +1,6 @@
 import '../../../data/entities/auth/user_profile_dto.dart';
 
-enum AuthStatus { initial, firstRun, loading, authenticated, unauthenticated, error }
+enum AuthStatus { initial, firstRun, loading, authenticated, unauthenticated, registered, error }
 
 class AuthState {
   final AuthStatus status;
@@ -38,6 +38,9 @@ class AuthState {
 
   factory AuthState.unauthenticated() =>
       const AuthState(status: AuthStatus.unauthenticated);
+
+  factory AuthState.registered() =>
+      const AuthState(status: AuthStatus.registered);
 
   factory AuthState.error(String message) =>
       AuthState(status: AuthStatus.error, errorMessage: message);

@@ -34,12 +34,18 @@ class AuthAdapter {
   Future<Map<String, dynamic>> register({
     required String email,
     required String password,
-    required String name,
+    required String firstName,
+    required String alias,
   }) async {
     final response = await _client.post(
       Uri.parse('$_baseUrl/auth/register'),
       headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({'email': email, 'password': password, 'name': name}),
+      body: jsonEncode({
+        'email': email,
+        'password': password,
+        'first_name': firstName,
+        'username': alias,
+      }),
     );
     return _handleResponse(response);
   }

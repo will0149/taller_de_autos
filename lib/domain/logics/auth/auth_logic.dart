@@ -24,12 +24,14 @@ class Auth {
   Future<UserProfileDTO> register({
     required String email,
     required String password,
-    required String name,
+    required String firstName,
+    required String alias,
   }) async {
     final response = await _adapter.register(
       email: email,
       password: password,
-      name: name,
+      firstName: firstName,
+      alias: alias,
     );
     return UserProfileDTO.fromJson(response);
   }

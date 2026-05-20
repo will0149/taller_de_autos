@@ -4,8 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_icons.dart';
 import '../../../domain/states/auth/auth_state.dart';
 import '../../../domain/usecases/auth/rest_auth_uc.dart';
+import 'register_page.dart';
 
 
 class _SocialDivider extends StatelessWidget {
@@ -165,8 +167,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                   onPressed: () {
                                     // TODO: implement Google sign-in
                                   },
-                                  icon: SvgPicture.asset(
-                                    'assets/icons/google.svg',
+                                  icon: SvgPicture.string(
+                                    AppIcons.google,
                                     width: 20,
                                     height: 20,
                                   ),
@@ -179,8 +181,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                   onPressed: () {
                                     // TODO: implement Apple sign-in
                                   },
-                                  icon: SvgPicture.asset(
-                                    'assets/icons/apple.svg',
+                                  icon: SvgPicture.string(
+                                    AppIcons.apple,
                                     width: 20,
                                     height: 20,
                                     colorFilter: const ColorFilter.mode(
@@ -201,9 +203,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                 style: TextStyle(color: AppColors.charcoal.withValues(alpha: 0.7)),
                               ),
                               GestureDetector(
-                                onTap: () {
-                                  // TODO: navigate to register page
-                                },
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const RegisterPage(),
+                                  ),
+                                ),
                                 child: const Text(
                                   'Regístrate',
                                   style: TextStyle(
