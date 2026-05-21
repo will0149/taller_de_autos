@@ -11,11 +11,11 @@ import 'package:stack_trace/stack_trace.dart' as stack_trace;
 import 'app/app.dart';
 
 FutureOr<void> main() async {
-  // WidgetsFlutterBinding.ensureInitialized();
-  // await Firebase.initializeApp();
-  // FirebaseFirestore.instance.settings = const Settings(
-  //   persistenceEnabled: true,
-  // );
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+  );
   // F.appFlavor = Flavor.values.firstWhere(
   //       (element) => element.name == appFlavor,
   // );

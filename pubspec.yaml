@@ -54,6 +54,7 @@ dependencies:
   cloud_firestore: ^6.0.3 #Dependencia temporal para bloquear y desbloquear el app de forma remota
   firebase_core: ^4.2.0
   google_fonts: ^8.1.0
+  firebase_auth: ^6.5.1
 
 dev_dependencies:
   flutter_test:

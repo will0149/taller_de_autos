@@ -43,7 +43,7 @@ final class AppRouterProvider extends $NotifierProvider<AppRouter, GoRouter> {
   }
 }
 
-String _$appRouterHash() => r'32aaf0c93c8d3b447230ec66e51ce995d754c003';
+String _$appRouterHash() => r'fe5eaeaac731352fb1222f0dea7df07f4084b5cb';
 
 /// Encapsulates GoRouter configuration and auth-based redirect logic.
 
