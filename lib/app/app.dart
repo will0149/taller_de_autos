@@ -14,7 +14,7 @@ class App extends ConsumerWidget {
       DeviceOrientation.portraitDown,
     ]);
 
-    final router = ref.watch(routerProvider);
+    final router = ref.watch(appRouterProvider);
 
     return MaterialApp.router(
       routerConfig: router,

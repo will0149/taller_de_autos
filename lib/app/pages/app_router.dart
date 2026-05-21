@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/logging/logger.dart';
 import '../../domain/states/auth/auth_state.dart';
@@ -9,27 +9,25 @@ import '../../domain/usecases/auth/rest_auth_uc.dart';
 import 'auth/login_page.dart';
 import 'auth/register_page.dart';
 
+part 'app_router.g.dart';
+
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
-final routerProvider = Provider<GoRouter>((ref) {
-  return AppRouter(ref).router;
-});
-
 /// Encapsulates GoRouter configuration and auth-based redirect logic.
-class AppRouter {
-  final Ref _ref;
+@Riverpod(keepAlive: true)
+class AppRouter extends _$AppRouter {
   late final ValueNotifier<AsyncValue<AuthState>> _authNotifier;
-  late final GoRouter router;
 
-  AppRouter(this._ref) {
+  @override
+  GoRouter build() {
     _authNotifier =
         ValueNotifier<AsyncValue<AuthState>>(const AsyncValue.loading());
 
-    _ref.listen(restAuthUCProvider, (_, next) {
+    ref.listen(restAuthUCProvider, (_, next) {
       _authNotifier.value = next;
     });
 
-    router = _buildRouter();
+    return _buildRouter();
   }
 
   GoRouter _buildRouter() {
@@ -84,10 +82,7 @@ class AppRouter {
 
           case AuthStatus.authenticated:
             // Prevent re-entering auth screens once logged in.
-            if (isLoginRoute || isRegisterRoute) {
-              // TODO: replace with MainPage.routeLocation once the home screen exists.
-              return null;
-            }
+            // TODO: replace with MainPage.routeLocation once the home screen exists.
             return null;
 
           case AuthStatus.error:

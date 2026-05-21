@@ -100,7 +100,7 @@ Rules:
 
 ### State Management
 - Uses **Riverpod** with code generation (`riverpod_annotation` + `riverpod_generator`)
-- **Providers live exclusively in `lib/domain/usecases/`**
+- **Providers live exclusively in `lib/domain/usecases/`** — exception: `AppRouter` lives in `lib/app/pages/app_router.dart` because it belongs to the app layer
 
 #### UseCase (UC) pattern
 Each feature gets one UC file:
@@ -164,6 +164,45 @@ Each state file contains an enum `<Feature>Status` (with at minimum `initial, lo
 - **GoRouter** for navigation with nested routes
 - Main router configuration in `lib/app/pages/app_router.dart`
 - Authentication-aware routing with redirect logic
+
+#### AppRouter pattern (`app/pages/app_router.dart`)
+The router is an `@Riverpod(keepAlive: true)` class — same annotation as UCs — that extends its generated base and returns `GoRouter` from `build()`. This is the **only provider that lives outside `domain/usecases/`** because it belongs to the app layer.
+
+```dart
+// app/pages/app_router.dart
+part 'app_router.g.dart';
+
+@Riverpod(keepAlive: true)
+class AppRouter extends _$AppRouter {
+  late final ValueNotifier<AsyncValue<AuthState>> _authNotifier;
+
+  @override
+  GoRouter build() {
+    _authNotifier =
+        ValueNotifier<AsyncValue<AuthState>>(const AsyncValue.loading());
+    // Bridge Riverpod state into GoRouter's Listenable system
+    ref.listen(restAuthUCProvider, (_, next) {
+      _authNotifier.value = next;
+    });
+    return _buildRouter();
+  }
+
+  GoRouter _buildRouter() => GoRouter(
+        navigatorKey: _rootNavigatorKey,
+        initialLocation: LoginPage.routeLocation,
+        refreshListenable: _authNotifier,
+        routes: _routes,
+        redirect: _redirect,
+      );
+}
+```
+
+Rules:
+1. `build()` returns `GoRouter` (sync) → generates a `NotifierProvider`; `ref.watch(appRouterProvider)` returns `GoRouter` directly, no `AsyncValue` wrapper
+2. Auth state is bridged via `ValueNotifier` so GoRouter's `refreshListenable` reacts to Riverpod changes
+3. Every page must declare `static const String routeName` and `static const String routeLocation` — router references these constants, never raw strings
+4. `redirect` handles all `AuthStatus` cases explicitly; `loading` always returns `null` (stay put)
+5. Run `dart run build_runner build` after modifying the class
 
 ### Data Flow
 1. **Datasources** (`lib/data/datasources/`) — raw access to API or local DB
