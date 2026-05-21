@@ -35,6 +35,9 @@ class _SocialDivider extends StatelessWidget {
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
 
+  static const String routeName = 'login';
+  static const String routeLocation = '/login';
+
   @override
   ConsumerState<LoginPage> createState() => _LoginPageState();
 }

@@ -9,6 +9,9 @@ import '../../../domain/usecases/auth/rest_auth_uc.dart';
 class RegisterPage extends ConsumerStatefulWidget {
   const RegisterPage({super.key});
 
+  static const String routeName = 'register';
+  static const String routeLocation = '/register';
+
   @override
   ConsumerState<RegisterPage> createState() => _RegisterPageState();
 }
