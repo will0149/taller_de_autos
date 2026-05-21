@@ -2,6 +2,9 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+// Set to true to skip real HTTP calls and return hardcoded mock responses.
+const _mockEnabled = true;
+
 class AuthAdapter {
   final http.Client _client;
   final String _baseUrl;
@@ -12,6 +15,9 @@ class AuthAdapter {
     required String email,
     required String password,
   }) async {
+    if (_mockEnabled) {
+      return {'token': 'mock-token-dev-12345'};
+    }
     final response = await _client.post(
       Uri.parse('$_baseUrl/auth/login'),
       headers: {'Content-Type': 'application/json'},
@@ -21,6 +27,7 @@ class AuthAdapter {
   }
 
   Future<void> logout(String token) async {
+    if (_mockEnabled) return;
     final response = await _client.post(
       Uri.parse('$_baseUrl/auth/logout'),
       headers: {
@@ -37,6 +44,18 @@ class AuthAdapter {
     required String firstName,
     required String alias,
   }) async {
+    if (_mockEnabled) {
+      return {
+        'email': email,
+        'first_name': firstName,
+        'username': alias,
+        'last_name': null,
+        'avatar': null,
+        'bio': null,
+        'link': null,
+        'userType': 1,
+      };
+    }
     final response = await _client.post(
       Uri.parse('$_baseUrl/auth/register'),
       headers: {'Content-Type': 'application/json'},
@@ -51,6 +70,18 @@ class AuthAdapter {
   }
 
   Future<Map<String, dynamic>> getProfile(String token) async {
+    if (_mockEnabled) {
+      return {
+        'email': 'dev@harpyregistry.com',
+        'first_name': 'Usuario',
+        'username': 'dev_user',
+        'last_name': 'Demo',
+        'avatar': null,
+        'bio': null,
+        'link': null,
+        'userType': 1,
+      };
+    }
     final response = await _client.get(
       Uri.parse('$_baseUrl/auth/profile'),
       headers: {'Authorization': 'Bearer $token'},

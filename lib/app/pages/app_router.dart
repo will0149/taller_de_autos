@@ -8,6 +8,11 @@ import '../../domain/states/auth/auth_state.dart';
 import '../../domain/usecases/auth/rest_auth_uc.dart';
 import 'auth/login_page.dart';
 import 'auth/register_page.dart';
+import 'main/historial_page.dart';
+import 'main/inicio_page.dart';
+import 'main/main_shell.dart';
+import 'main/mantenimientos_page.dart';
+import 'main/mi_cuenta_page.dart';
 
 part 'app_router.g.dart';
 
@@ -52,6 +57,40 @@ class AppRouter extends _$AppRouter {
           path: RegisterPage.routeLocation,
           builder: (context, state) => const RegisterPage(),
         ),
+        StatefulShellRoute.indexedStack(
+          builder: (context, state, navigationShell) =>
+              MainShell(navigationShell: navigationShell),
+          branches: [
+            StatefulShellBranch(routes: [
+              GoRoute(
+                name: InicioPage.routeName,
+                path: InicioPage.routeLocation,
+                builder: (context, state) => const InicioPage(),
+              ),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(
+                name: MantenimientosPage.routeName,
+                path: MantenimientosPage.routeLocation,
+                builder: (context, state) => const MantenimientosPage(),
+              ),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(
+                name: HistorialPage.routeName,
+                path: HistorialPage.routeLocation,
+                builder: (context, state) => const HistorialPage(),
+              ),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(
+                name: MiCuentaPage.routeName,
+                path: MiCuentaPage.routeLocation,
+                builder: (context, state) => const MiCuentaPage(),
+              ),
+            ]),
+          ],
+        ),
       ];
 
   Future<String?> _redirect(BuildContext context, GoRouterState state) async {
@@ -81,8 +120,9 @@ class AppRouter extends _$AppRouter {
             return LoginPage.routeLocation;
 
           case AuthStatus.authenticated:
-            // Prevent re-entering auth screens once logged in.
-            // TODO: replace with MainPage.routeLocation once the home screen exists.
+            if (isLoginRoute || isRegisterRoute) {
+              return InicioPage.routeLocation;
+            }
             return null;
 
           case AuthStatus.error:
