@@ -16,16 +16,18 @@ class AppColors {
   static const cream = Color.fromRGBO(245, 240, 224, 1);
 
   /// Warm leather — borders, secondary accents
-  static const taupe = Color.fromRGBO(235, 235, 235, 1.0);
+  static const gray = Color.fromRGBO(131, 131, 133, 1.0);
 
-  /// Deep espresso — primary text, buttons, active states
-  static const charcoal = Color.fromRGBO(152, 146, 146, 1.0);
+  /// Pure white
+  static const creamWhite = Colors.white;
 
   /// Pure white
   static const white = Colors.white;
 
   /// Barely-warm off-white — cards, elevated surfaces
-  static const telaWhite = Color.fromRGBO(255, 250, 243, 1);
+  static const tealWhite = Color.fromRGBO(34, 51, 59, 1.0);
+
+  static const blue = Color.fromRGBO(7, 113, 172, 1.0);
 
   /// Near-black
   static const black = Colors.black;

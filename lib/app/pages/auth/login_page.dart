@@ -15,18 +15,18 @@ class _SocialDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(child: Divider(color: AppColors.taupe)),
+        const Expanded(child: Divider(color: AppColors.gray)),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             'o continúa con',
             style: TextStyle(
-              color: AppColors.charcoal.withValues(alpha: 0.6),
+              color: AppColors.black.withValues(alpha: 0.6),
               fontSize: 12,
             ),
           ),
         ),
-        const Expanded(child: Divider(color: AppColors.taupe)),
+        const Expanded(child: Divider(color: AppColors.gray)),
       ],
     );
   }
@@ -106,7 +106,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             child: Text(
                               'Iniciar sesión',
                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                    color: AppColors.charcoal,
+                                    color: AppColors.black,
                                     fontWeight: FontWeight.w600,
                                   ),
                               textAlign: TextAlign.center,
@@ -189,7 +189,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                     width: 20,
                                     height: 20,
                                     colorFilter: const ColorFilter.mode(
-                                      AppColors.charcoal,
+                                      AppColors.gray,
                                       BlendMode.srcIn,
                                     ),
                                   ),
@@ -203,7 +203,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             children: [
                               Text(
                                 '¿No tienes cuenta? ',
-                                style: TextStyle(color: AppColors.charcoal.withValues(alpha: 0.7)),
+                                style: TextStyle(color: AppColors.black.withValues(alpha: 0.7)),
                               ),
                               GestureDetector(
                                 onTap: () => Navigator.push(
@@ -215,7 +215,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                 child: const Text(
                                   'Regístrate',
                                   style: TextStyle(
-                                    color: AppColors.charcoal,
+                                    color: AppColors.blue,
                                     fontWeight: FontWeight.bold,
                                     decoration: TextDecoration.underline,
                                   ),

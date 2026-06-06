@@ -24,7 +24,7 @@ class HistorialPage extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.filter_list, color: AppColors.charcoal),
+            icon: const Icon(Icons.filter_list, color: AppColors.gray),
             onPressed: () {},
           ),
         ],
@@ -76,20 +76,20 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.history, size: 56, color: AppColors.taupe),
+            Icon(Icons.history, size: 56, color: AppColors.gray),
             SizedBox(height: 16),
             Text(
               'Sin registros en el historial',
               style: TextStyle(
                 fontSize: 16,
-                color: AppColors.charcoal,
+                color: AppColors.gray,
                 fontWeight: FontWeight.w500,
               ),
             ),
             SizedBox(height: 8),
             Text(
               'Los servicios completados aparecerán aquí',
-              style: TextStyle(fontSize: 13, color: AppColors.charcoal),
+              style: TextStyle(fontSize: 13, color: AppColors.gray),
               textAlign: TextAlign.center,
             ),
           ],

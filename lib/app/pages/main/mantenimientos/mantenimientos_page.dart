@@ -33,7 +33,7 @@ class _MantenimientosPageState extends State<MantenimientosPage> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search, color: AppColors.charcoal),
+            icon: const Icon(Icons.search, color: AppColors.gray),
             onPressed: () {},
           ),
         ],
@@ -57,11 +57,11 @@ class _MantenimientosPageState extends State<MantenimientosPage> {
                     selectedColor: AppColors.cream,
                     checkmarkColor: AppColors.black,
                     labelStyle: TextStyle(
-                      color: selected ? AppColors.black : AppColors.charcoal,
+                      color: selected ? AppColors.black : AppColors.gray,
                       fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                     ),
                     side: BorderSide(
-                      color: selected ? AppColors.charcoal : AppColors.taupe,
+                      color: selected ? AppColors.gray : AppColors.gray,
                     ),
                   ),
                 );
@@ -80,7 +80,7 @@ class _MantenimientosPageState extends State<MantenimientosPage> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.charcoal,
+        backgroundColor: AppColors.gray,
         foregroundColor: AppColors.white,
         onPressed: () {
           // TODO: navegar a crear mantenimiento
@@ -110,13 +110,13 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 56, color: AppColors.taupe),
+            Icon(icon, size: 56, color: AppColors.gray),
             const SizedBox(height: 16),
             Text(
               message,
               style: const TextStyle(
                 fontSize: 16,
-                color: AppColors.charcoal,
+                color: AppColors.gray,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -124,7 +124,7 @@ class _EmptyState extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 hint!,
-                style: const TextStyle(fontSize: 13, color: AppColors.charcoal),
+                style: const TextStyle(fontSize: 13, color: AppColors.gray),
                 textAlign: TextAlign.center,
               ),
             ],

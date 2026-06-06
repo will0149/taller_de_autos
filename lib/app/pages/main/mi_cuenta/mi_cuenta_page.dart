@@ -69,7 +69,7 @@ class MiCuentaPage extends ConsumerWidget {
                     Text(
                       user?.email ?? '—',
                       style: const TextStyle(
-                        color: AppColors.charcoal,
+                        color: AppColors.gray,
                         fontSize: 14,
                       ),
                     ),
@@ -78,7 +78,7 @@ class MiCuentaPage extends ConsumerWidget {
               ),
             ),
 
-            const Divider(height: 1, color: AppColors.taupe),
+            const Divider(height: 1, color: AppColors.gray),
 
             // Options list
             SizedBox(
@@ -104,7 +104,7 @@ class MiCuentaPage extends ConsumerWidget {
               ),
             ),
 
-            const Divider(height: 1, color: AppColors.taupe),
+            const Divider(height: 1, color: AppColors.gray),
 
             // Logout
             SizedBox(
@@ -145,9 +145,9 @@ class _OptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.charcoal),
+      leading: Icon(icon, color: AppColors.gray),
       title: Text(label, style: const TextStyle(color: AppColors.black)),
-      trailing: const Icon(Icons.chevron_right, color: AppColors.taupe),
+      trailing: const Icon(Icons.chevron_right, color: AppColors.gray),
       onTap: onTap,
     );
   }

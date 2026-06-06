@@ -128,12 +128,18 @@ class _InicioPageState extends ConsumerState<InicioPage> {
             color: AppColors.black,
           ),
         ),
+        centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.notifications_outlined, color: AppColors.charcoal),
+            icon: const Icon(Icons.notifications_outlined, color: AppColors.black),
             onPressed: () {},
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        backgroundColor: AppColors.blue,
+        child: const Icon(Icons.add, color: AppColors.white),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: 20),
@@ -197,57 +203,11 @@ class _InicioPageState extends ConsumerState<InicioPage> {
                         height: 8,
                         decoration: BoxDecoration(
                           color: _currentPage == i
-                              ? AppColors.charcoal
-                              : AppColors.taupe,
+                              ? AppColors.black
+                              : AppColors.black,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Quick add actions
-            SizedBox(
-              width: double.infinity,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                    child: Text(
-                      'Agregar',
-                      style: GoogleFonts.unna(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.black,
-                      ),
-                    ),
-                  ),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                      children: [
-                        _QuickAddCard(
-                          icon: Icons.garage_outlined,
-                          label: 'Garaje',
-                          onTap: () {},
-                        ),
-                        const SizedBox(width: 12),
-                        _QuickAddCard(
-                          icon: Icons.build_outlined,
-                          label: 'Servicio',
-                          onTap: () {},
-                        ),
-                        const SizedBox(width: 12),
-                        _QuickAddCard(
-                          icon: Icons.local_car_wash_outlined,
-                          label: 'Lavado',
-                          onTap: () {},
-                        ),
-                      ],
                     ),
                   ),
                 ],
@@ -299,67 +259,78 @@ class _PromoCard extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Badge
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(
-                  color: AppColors.charcoal,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  promo.badge,
-                  style: const TextStyle(
-                    color: AppColors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
+        clipBehavior: Clip.antiAlias,
+        child: Container(
+          decoration: const BoxDecoration(
+            border: Border(left: BorderSide(color: AppColors.blue, width: 4)),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Badge
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: AppColors.blue,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    promo.badge,
+                    style: const TextStyle(
+                      color: AppColors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              // Content
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      promo.title,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                        color: AppColors.black,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      promo.description,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.charcoal,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        const Icon(Icons.calendar_today_outlined, size: 12, color: AppColors.charcoal),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Válido hasta: ${promo.validUntil}',
+                const SizedBox(width: 12),
+                // Content
+                Expanded(
+                  child: Wrap(
+                    runSpacing: 4,
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: Text(
+                          promo.title,
                           style: const TextStyle(
-                            fontSize: 11,
-                            color: AppColors.charcoal,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: AppColors.black,
                           ),
                         ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: Text(
+                          promo.description,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.black.withValues(alpha: 0.6),
+                          ),
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          const Icon(Icons.calendar_today_outlined, size: 11, color: AppColors.black),
+                          const SizedBox(width: 4),
+                          Text(
+                            'Válido hasta: ${promo.validUntil}',
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.black,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -375,32 +346,50 @@ class _QuickAddCard extends StatelessWidget {
   const _QuickAddCard({
     required this.icon,
     required this.label,
+    required this.color,
     required this.onTap,
   });
 
   final IconData icon;
   final String label;
+  final Color color;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(24),
-      child: Card(
+    return Card(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
+          child: Wrap(
+            runSpacing: 10,
+            alignment: WrapAlignment.center,
             children: [
-              Icon(icon, size: 32, color: AppColors.charcoal),
-              const SizedBox(height: 8),
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.black,
+              SizedBox(
+                width: double.infinity,
+                child: Center(
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(icon, size: 26, color: color),
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: double.infinity,
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.black,
+                  ),
                 ),
               ),
             ],
@@ -423,88 +412,127 @@ class _ServiceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Wrap(
-          runSpacing: 12,
-          children: [
-            // Service type + status
-            Row(
-              children: [
-                const Icon(Icons.build_outlined, size: 18, color: AppColors.charcoal),
-                Expanded(
-                  child: Text(
-                    service.serviceType,
-                    style: GoogleFonts.unna(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: service.statusColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    service.status,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: service.statusColor,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            // Client
-            Row(
-              children: [
-                const Icon(Icons.person_outline, size: 15, color: AppColors.charcoal),
-                const SizedBox(width: 6),
-                Text(
-                  service.clientName,
-                  style: const TextStyle(fontSize: 13, color: AppColors.charcoal),
-                ),
-              ],
-            ),
-            // Vehicle
-            Row(
-              children: [
-                const Icon(Icons.directions_car_outlined, size: 15, color: AppColors.charcoal),
-                const SizedBox(width: 6),
-                Text(
-                  service.vehicleInfo,
-                  style: const TextStyle(fontSize: 13, color: AppColors.charcoal),
-                ),
-              ],
-            ),
-            // Date
-            Row(
-              children: [
-                const Icon(Icons.calendar_today_outlined, size: 15, color: AppColors.charcoal),
-                const SizedBox(width: 6),
-                Text(
-                  service.date,
-                  style: const TextStyle(fontSize: 13, color: AppColors.charcoal),
-                ),
-              ],
-            ),
-
-            // Detail button
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton(
-                onPressed: () =>
-                    context.go(DetalleServicioPage.routeLocation),
-                child: const Text('Ver detalle'),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Background image
+          Image.asset('assets/examples/img.png', fit: BoxFit.cover),
+          // Gradient overlay — dark at the bottom for text readability
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0x1A000000), Color(0xCC000000)],
               ),
             ),
-          ],
-        ),
+          ),
+          // Content
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Service type + status badge
+                Row(
+                  children: [
+                    const Icon(Icons.build_outlined, size: 16, color: Colors.white),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        service.serviceType,
+                        style: GoogleFonts.unna(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: service.statusColor.withValues(alpha: 0.25),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: service.statusColor),
+                      ),
+                      child: Text(
+                        service.status,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: service.statusColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const Spacer(),
+                // Bottom info rows
+                Wrap(
+                  runSpacing: 6,
+                  children: [
+                    // Client
+                    Row(
+                      children: [
+                        const Icon(Icons.person_outline, size: 13, color: Colors.white70),
+                        const SizedBox(width: 4),
+                        Text(
+                          service.clientName,
+                          style: const TextStyle(fontSize: 12, color: Colors.white70),
+                        ),
+                      ],
+                    ),
+                    // Vehicle
+                    SizedBox(
+                      width: double.infinity,
+                      child: Row(
+                        children: [
+                          const Icon(Icons.directions_car_outlined, size: 13, color: Colors.white70),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              service.vehicleInfo,
+                              style: const TextStyle(fontSize: 12, color: Colors.white70),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Date + detail button
+                    SizedBox(
+                      width: double.infinity,
+                      child: Row(
+                        children: [
+                          const Icon(Icons.calendar_today_outlined, size: 13, color: Colors.white70),
+                          const SizedBox(width: 4),
+                          Text(
+                            service.date,
+                            style: const TextStyle(fontSize: 12, color: Colors.white70),
+                          ),
+                          const Spacer(),
+                          TextButton(
+                            onPressed: () => context.go(DetalleServicioPage.routeLocation),
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor: Colors.white.withValues(alpha: 0.15),
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            child: const Text('Ver detalle', style: TextStyle(fontSize: 12)),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

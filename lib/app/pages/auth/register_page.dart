@@ -89,7 +89,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                             child: Text(
                               'Registro',
                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                    color: AppColors.charcoal,
+                                    color: AppColors.gray,
                                     fontWeight: FontWeight.w600,
                                   ),
                               textAlign: TextAlign.center,
@@ -188,7 +188,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                               Text(
                                 '¿Ya tienes cuenta? ',
                                 style: TextStyle(
-                                  color: AppColors.charcoal.withValues(alpha: 0.7),
+                                  color: AppColors.gray.withValues(alpha: 0.7),
                                 ),
                               ),
                               GestureDetector(
@@ -198,7 +198,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                                 child: const Text(
                                   'Inicia sesión',
                                   style: TextStyle(
-                                    color: AppColors.charcoal,
+                                    color: AppColors.gray,
                                     fontWeight: FontWeight.bold,
                                     decoration: TextDecoration.underline,
                                   ),

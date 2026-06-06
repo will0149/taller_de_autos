@@ -16,12 +16,12 @@ class AppTheme {
   static ThemeData get light {
     return ThemeData(
       colorScheme: ColorScheme.light(
-        primary: AppColors.charcoal,
-        secondary: AppColors.taupe,
-        surface: AppColors.white,
+        primary: AppColors.creamWhite,
+        secondary: AppColors.tealWhite,
+        surface: AppColors.cream,
       ),
       fontFamily: GoogleFonts.unna().fontFamily,
-      scaffoldBackgroundColor: AppColors.telaWhite,
+      scaffoldBackgroundColor: AppColors.tealWhite,
       cardTheme: CardThemeData(
         color: AppColors.white,
         elevation: 4,
@@ -32,15 +32,15 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.cream.withValues(alpha: 0.3),
-        labelStyle: const TextStyle(color: AppColors.charcoal),
-        suffixIconColor: AppColors.taupe,
+        labelStyle: const TextStyle(color: AppColors.black),
+        suffixIconColor: AppColors.gray,
         enabledBorder: const OutlineInputBorder(
           borderRadius: _inputRadius,
-          borderSide: BorderSide(color: AppColors.taupe),
+          borderSide: BorderSide(color: AppColors.gray),
         ),
         focusedBorder: const OutlineInputBorder(
           borderRadius: _inputRadius,
-          borderSide: BorderSide(color: AppColors.charcoal, width: 2),
+          borderSide: BorderSide(color: AppColors.gray, width: 2),
         ),
         errorBorder: const OutlineInputBorder(
           borderRadius: _inputRadius,
@@ -53,7 +53,7 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.charcoal,
+          backgroundColor: AppColors.gray,
           foregroundColor: AppColors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(30),
@@ -63,8 +63,8 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.charcoal,
-          side: const BorderSide(color: AppColors.taupe),
+          foregroundColor: AppColors.gray,
+          side: const BorderSide(color: AppColors.gray),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(30),
           ),

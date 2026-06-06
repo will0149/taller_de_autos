@@ -118,7 +118,6 @@ class DetalleServicioPage extends StatelessWidget {
     final detalle = _mockDetalle;
 
     return Scaffold(
-      backgroundColor: AppColors.telaWhite,
       appBar: AppBar(
         backgroundColor: AppColors.white,
         elevation: 0,
@@ -142,7 +141,7 @@ class DetalleServicioPage extends StatelessWidget {
             style: GoogleFonts.unna(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.black,
+              color: AppColors.white,
             ),
           ),
           const SizedBox(height: 12),
@@ -207,7 +206,7 @@ class _InfoHeader extends StatelessWidget {
                             Text(
                               '${detalle.year}',
                               style: const TextStyle(
-                                  fontSize: 14, color: AppColors.charcoal),
+                                  fontSize: 14, color: AppColors.gray),
                             ),
                           ],
                         ),
@@ -231,7 +230,7 @@ class _InfoHeader extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Divider(height: 1, color: AppColors.taupe),
+                const Divider(height: 1, color: AppColors.gray),
                 _InfoRow(icon: Icons.person_outline, text: detalle.clientName),
                 _InfoRow(
                     icon: Icons.calendar_today_outlined, text: detalle.date),
@@ -257,7 +256,7 @@ class _InfoRow extends StatelessWidget {
       width: double.infinity,
       child: Row(
         children: [
-          Icon(icon, size: 16, color: AppColors.charcoal),
+          Icon(icon, size: 16, color: AppColors.gray),
           const SizedBox(width: 8),
           Expanded(
             child: Text(text,
@@ -288,7 +287,7 @@ class _CategoriaCard extends StatelessWidget {
         child: ExpansionTile(
           initiallyExpanded: true,
           leading:
-              Icon(categoria.icono, color: AppColors.charcoal, size: 22),
+              Icon(categoria.icono, color: AppColors.gray, size: 22),
           title: Text(
             categoria.categoria,
             style: const TextStyle(
@@ -320,7 +319,7 @@ class _CategoriaCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.cream.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.taupe),
+                    border: Border.all(color: AppColors.gray),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -328,14 +327,14 @@ class _CategoriaCard extends StatelessWidget {
                       const Row(
                         children: [
                           Icon(Icons.notes_outlined,
-                              size: 14, color: AppColors.charcoal),
+                              size: 14, color: AppColors.gray),
                           SizedBox(width: 6),
                           Text(
                             'Observaciones',
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.charcoal,
+                              color: AppColors.gray,
                             ),
                           ),
                         ],
@@ -359,7 +358,7 @@ class _CategoriaCard extends StatelessWidget {
                 children: [
                   const Text('Subtotal categoría',
                       style: TextStyle(
-                          fontSize: 13, color: AppColors.charcoal)),
+                          fontSize: 13, color: AppColors.gray)),
                   Text(
                     _fmt(categoria.subtotal),
                     style: const TextStyle(
@@ -431,7 +430,7 @@ class _InvoiceSummary extends StatelessWidget {
               ),
             ),
 
-            const Divider(height: 1, color: AppColors.taupe),
+            const Divider(height: 1, color: AppColors.gray),
 
             // Line per category
             ...detalle.servicios.map(
@@ -439,11 +438,11 @@ class _InvoiceSummary extends StatelessWidget {
                 label: s.categoria,
                 amount: s.subtotal,
                 labelStyle: const TextStyle(
-                    fontSize: 13, color: AppColors.charcoal),
+                    fontSize: 13, color: AppColors.gray),
               ),
             ),
 
-            const Divider(height: 1, color: AppColors.taupe),
+            const Divider(height: 1, color: AppColors.gray),
 
             _InvoiceLine(
               label: 'Subtotal',
@@ -457,10 +456,10 @@ class _InvoiceSummary extends StatelessWidget {
               label: 'ITBMS (7%)',
               amount: detalle.itbms,
               labelStyle: const TextStyle(
-                  fontSize: 13, color: AppColors.charcoal),
+                  fontSize: 13, color: AppColors.gray),
             ),
 
-            const Divider(height: 1, thickness: 2, color: AppColors.charcoal),
+            const Divider(height: 1, thickness: 2, color: AppColors.gray),
 
             _InvoiceLine(
               label: 'Total',

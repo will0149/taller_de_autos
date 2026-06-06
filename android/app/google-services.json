@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "813989593120",
+    "project_id": "harpycarservice",
+    "storage_bucket": "harpycarservice.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:813989593120:android:4303c8a63531630d5abc45",
+        "android_client_info": {
+          "package_name": "com.example.harpy_registry"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsyBljiVAXkGzd9XA-0RLTWqqBAPaAgL8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
