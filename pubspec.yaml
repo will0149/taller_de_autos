@@ -55,6 +55,8 @@ dependencies:
   firebase_core: ^4.2.0
   google_fonts: ^8.1.0
   firebase_auth: ^6.5.1
+  material_symbols_icons: ^4.2823.2
+  stack_trace: ^1.12.1
 
 dev_dependencies:
   flutter_test:

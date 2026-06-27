@@ -20,11 +20,19 @@ class RestAuthUC extends _$RestAuthUC {
     return AuthState.initial();
   }
 
-  Future<void> login({required String email, required String password}) async {
+  Future<void> login({
+    required String email,
+    required String password,
+    UserRole role = UserRole.customer,
+  }) async {
     state = AsyncData(AuthState.loading());
     try {
       final token = await _auth.login(email: email, password: password);
-      state = AsyncData(AuthState(status: AuthStatus.authenticated, authToken: token));
+      state = AsyncData(AuthState(
+        status: AuthStatus.authenticated,
+        authToken: token,
+        role: role,
+      ));
     } on HttpException catch (e) {
       final message = e.statusCode == 401
           ? 'Credenciales incorrectas'
@@ -52,6 +60,7 @@ class RestAuthUC extends _$RestAuthUC {
     required String password,
     required String firstName,
     required String alias,
+    UserRole role = UserRole.customer,
   }) async {
     state = AsyncData(AuthState.loading());
     try {

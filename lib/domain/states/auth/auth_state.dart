@@ -2,17 +2,21 @@ import '../../../data/entities/auth/user_profile_dto.dart';
 
 enum AuthStatus { initial, firstRun, loading, authenticated, unauthenticated, registered, error }
 
+enum UserRole { customer, mechanic }
+
 class AuthState {
   final AuthStatus status;
   final UserProfileDTO? user;
   final String? authToken;
   final String? errorMessage;
+  final UserRole role;
 
   const AuthState({
     required this.status,
     this.user,
     this.authToken,
     this.errorMessage,
+    this.role = UserRole.customer,
   });
 
   AuthState copyWith({
@@ -20,12 +24,14 @@ class AuthState {
     UserProfileDTO? user,
     String? authToken,
     String? errorMessage,
+    UserRole? role,
   }) {
     return AuthState(
       status: status ?? this.status,
       user: user ?? this.user,
       authToken: authToken ?? this.authToken,
       errorMessage: errorMessage ?? this.errorMessage,
+      role: role ?? this.role,
     );
   }
 
@@ -33,8 +39,17 @@ class AuthState {
 
   factory AuthState.loading() => const AuthState(status: AuthStatus.loading);
 
-  factory AuthState.authenticated({required UserProfileDTO user, required String token}) =>
-      AuthState(status: AuthStatus.authenticated, user: user, authToken: token);
+  factory AuthState.authenticated({
+    required UserProfileDTO user,
+    required String token,
+    UserRole role = UserRole.customer,
+  }) =>
+      AuthState(
+        status: AuthStatus.authenticated,
+        user: user,
+        authToken: token,
+        role: role,
+      );
 
   factory AuthState.unauthenticated() =>
       const AuthState(status: AuthStatus.unauthenticated);
@@ -48,4 +63,6 @@ class AuthState {
   bool get isAuthenticated => status == AuthStatus.authenticated;
   bool get isLoading => status == AuthStatus.loading;
   bool get hasError => status == AuthStatus.error;
+  bool get isCustomer => role == UserRole.customer;
+  bool get isMechanic => role == UserRole.mechanic;
 }

@@ -8,14 +8,14 @@ part of 'app_router.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Encapsulates GoRouter configuration and auth-based redirect logic.
+/// Encapsulates GoRouter configuration and auth/role-based redirect logic.
 
 @ProviderFor(AppRouter)
 const appRouterProvider = AppRouterProvider._();
 
-/// Encapsulates GoRouter configuration and auth-based redirect logic.
+/// Encapsulates GoRouter configuration and auth/role-based redirect logic.
 final class AppRouterProvider extends $NotifierProvider<AppRouter, GoRouter> {
-  /// Encapsulates GoRouter configuration and auth-based redirect logic.
+  /// Encapsulates GoRouter configuration and auth/role-based redirect logic.
   const AppRouterProvider._()
     : super(
         from: null,
@@ -43,9 +43,9 @@ final class AppRouterProvider extends $NotifierProvider<AppRouter, GoRouter> {
   }
 }
 
-String _$appRouterHash() => r'fe5eaeaac731352fb1222f0dea7df07f4084b5cb';
+String _$appRouterHash() => r'0b61b98931f01b7bc6c22c6fced01a26b704a2b4';
 
-/// Encapsulates GoRouter configuration and auth-based redirect logic.
+/// Encapsulates GoRouter configuration and auth/role-based redirect logic.
 
 abstract class _$AppRouter extends $Notifier<GoRouter> {
   GoRouter build();

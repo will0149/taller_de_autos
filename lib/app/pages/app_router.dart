@@ -8,18 +8,28 @@ import '../../domain/states/auth/auth_state.dart';
 import '../../domain/usecases/auth/rest_auth_uc.dart';
 import 'auth/login_page.dart';
 import 'auth/register_page.dart';
-import 'main/historial/historial_page.dart';
-import 'main/inicio/inicio_page.dart';
-import 'main/main_shell.dart';
-import 'main/mantenimientos/mantenimientos_page.dart';
-import 'main/mi_cuenta/mi_cuenta_page.dart';
-import 'main/servicio/detalle_servicio_page.dart';
+import 'customer/appointments/appointment_detail_page.dart';
+import 'customer/garage/add_vehicle_page.dart';
+import 'customer/garage/garage_page.dart';
+import 'customer/garage/vehicle_added_page.dart';
+import 'customer/garage/vehicle_detail_page.dart';
+import 'customer/home/home_page.dart';
+import 'customer/notifications/notifications_page.dart';
+import 'customer/profile/profile_page.dart';
+import 'customer/schedule/schedule_page.dart';
+import 'customer/shell/customer_shell.dart';
+import 'mechanic/appointments/appointment_management_page.dart';
+import 'mechanic/bay/bay_page.dart';
+import 'mechanic/history/mechanic_history_page.dart';
+import 'mechanic/profile/mechanic_profile_page.dart';
+import 'mechanic/shell/mechanic_shell.dart';
+import 'onboarding/onboarding_page.dart';
 
 part 'app_router.g.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
-/// Encapsulates GoRouter configuration and auth-based redirect logic.
+/// Encapsulates GoRouter configuration and auth/role-based redirect logic.
 @Riverpod(keepAlive: true)
 class AppRouter extends _$AppRouter {
   late final ValueNotifier<AsyncValue<AuthState>> _authNotifier;
@@ -39,7 +49,7 @@ class AppRouter extends _$AppRouter {
   GoRouter _buildRouter() {
     return GoRouter(
       navigatorKey: _rootNavigatorKey,
-      debugLogDiagnostics: true,
+      debugLogDiagnostics: kDebugMode,
       initialLocation: LoginPage.routeLocation,
       refreshListenable: _authNotifier,
       routes: _routes,
@@ -48,6 +58,12 @@ class AppRouter extends _$AppRouter {
   }
 
   List<RouteBase> get _routes => [
+        // ── Auth ──────────────────────────────────────────────────────────────
+        GoRoute(
+          name: OnboardingPage.routeName,
+          path: OnboardingPage.routeLocation,
+          builder: (context, state) => const OnboardingPage(),
+        ),
         GoRoute(
           name: LoginPage.routeName,
           path: LoginPage.routeLocation,
@@ -58,46 +74,125 @@ class AppRouter extends _$AppRouter {
           path: RegisterPage.routeLocation,
           builder: (context, state) => const RegisterPage(),
         ),
+
+        // ── Customer shell ────────────────────────────────────────────────────
         StatefulShellRoute.indexedStack(
-          builder: (context, state, navigationShell) =>
-              MainShell(navigationShell: navigationShell),
+          builder: (context, state, shell) => CustomerShell(navigationShell: shell),
           branches: [
             StatefulShellBranch(routes: [
               GoRoute(
-                name: InicioPage.routeName,
-                path: InicioPage.routeLocation,
-                builder: (context, state) => const InicioPage(),
+                name: CustomerHomePage.routeName,
+                path: CustomerHomePage.routeLocation,
+                builder: (context, state) => const CustomerHomePage(),
                 routes: [
                   GoRoute(
-                    name: DetalleServicioPage.routeName,
-                    path: DetalleServicioPage.routePath,
-                    builder: (context, state) => const DetalleServicioPage(),
+                    name: SchedulePage.routeName,
+                    path: 'schedule',
+                    builder: (context, state) => const SchedulePage(),
+                  ),
+                  GoRoute(
+                    name: AppointmentDetailPage.routeName,
+                    path: 'appointment',
+                    builder: (context, state) => const AppointmentDetailPage(),
                   ),
                 ],
               ),
             ]),
             StatefulShellBranch(routes: [
               GoRoute(
-                name: MantenimientosPage.routeName,
-                path: MantenimientosPage.routeLocation,
-                builder: (context, state) => const MantenimientosPage(),
+                name: GaragePage.routeName,
+                path: GaragePage.routeLocation,
+                builder: (context, state) => const GaragePage(),
+                routes: [
+                  GoRoute(
+                    name: AddVehiclePage.routeName,
+                    path: 'add',
+                    builder: (context, state) => const AddVehiclePage(),
+                  ),
+                  GoRoute(
+                    name: VehicleAddedPage.routeName,
+                    path: 'added',
+                    builder: (context, state) => const VehicleAddedPage(),
+                  ),
+                  GoRoute(
+                    name: VehicleDetailPage.routeName,
+                    path: 'vehicle',
+                    builder: (context, state) => const VehicleDetailPage(),
+                  ),
+                ],
               ),
             ]),
             StatefulShellBranch(routes: [
               GoRoute(
-                name: HistorialPage.routeName,
-                path: HistorialPage.routeLocation,
-                builder: (context, state) => const HistorialPage(),
+                name: '${SchedulePage.routeName}_tab',
+                path: SchedulePage.routeLocation,
+                builder: (context, state) => const SchedulePage(),
               ),
             ]),
             StatefulShellBranch(routes: [
               GoRoute(
-                name: MiCuentaPage.routeName,
-                path: MiCuentaPage.routeLocation,
-                builder: (context, state) => const MiCuentaPage(),
+                name: CustomerProfilePage.routeName,
+                path: CustomerProfilePage.routeLocation,
+                builder: (context, state) => const CustomerProfilePage(),
+                routes: [
+                  GoRoute(
+                    name: NotificationsPage.routeName,
+                    path: 'notifications',
+                    builder: (context, state) => const NotificationsPage(),
+                  ),
+                ],
               ),
             ]),
           ],
+        ),
+
+        // ── Mechanic shell ────────────────────────────────────────────────────
+        StatefulShellRoute.indexedStack(
+          builder: (context, state, shell) => MechanicShell(navigationShell: shell),
+          branches: [
+            StatefulShellBranch(routes: [
+              GoRoute(
+                name: BayPage.routeName,
+                path: BayPage.routeLocation,
+                builder: (context, state) => const BayPage(),
+                routes: [
+                  GoRoute(
+                    name: AppointmentManagementPage.routeName,
+                    path: 'appointment',
+                    builder: (context, state) => const AppointmentManagementPage(),
+                  ),
+                ],
+              ),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(
+                path: '/mechanic/schedule',
+                name: 'mechanic-schedule',
+                builder: (context, state) => const BayPage(),
+              ),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(
+                name: MechanicHistoryPage.routeName,
+                path: MechanicHistoryPage.routeLocation,
+                builder: (context, state) => const MechanicHistoryPage(),
+              ),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(
+                name: MechanicProfilePage.routeName,
+                path: MechanicProfilePage.routeLocation,
+                builder: (context, state) => const MechanicProfilePage(),
+              ),
+            ]),
+          ],
+        ),
+
+        // ── Standalone pages (outside shells) ─────────────────────────────────
+        GoRoute(
+          path: '/customer/notifications',
+          name: 'notifications-standalone',
+          builder: (context, state) => const NotificationsPage(),
         ),
       ];
 
@@ -105,31 +200,37 @@ class AppRouter extends _$AppRouter {
     if (kDebugMode) logger.i('route ${state.matchedLocation}');
 
     final isLoginRoute = state.matchedLocation == LoginPage.routeLocation;
-    final isRegisterRoute =
-        state.matchedLocation == RegisterPage.routeLocation;
+    final isRegisterRoute = state.matchedLocation == RegisterPage.routeLocation;
+    final isOnboardingRoute =
+        state.matchedLocation == OnboardingPage.routeLocation;
 
     return _authNotifier.value.when(
       data: (authState) {
-        if (kDebugMode) logger.i('authStatus: ${authState.status.name}');
+        if (kDebugMode) logger.i('authStatus: ${authState.status.name}, role: ${authState.role.name}');
 
         switch (authState.status) {
-          case AuthStatus.initial:
           case AuthStatus.firstRun:
+            if (isOnboardingRoute) return null;
+            return OnboardingPage.routeLocation;
+
+          case AuthStatus.initial:
           case AuthStatus.unauthenticated:
-            // Allow free movement between auth screens; block everything else.
-            if (isLoginRoute || isRegisterRoute) return null;
+            if (isLoginRoute || isRegisterRoute || isOnboardingRoute) {
+              return null;
+            }
             return LoginPage.routeLocation;
 
           case AuthStatus.loading:
             return null;
 
           case AuthStatus.registered:
-            // After registration, send user back to login to sign in.
             return LoginPage.routeLocation;
 
           case AuthStatus.authenticated:
-            if (isLoginRoute || isRegisterRoute) {
-              return InicioPage.routeLocation;
+            if (isLoginRoute || isRegisterRoute || isOnboardingRoute) {
+              return authState.isMechanic
+                  ? BayPage.routeLocation
+                  : CustomerHomePage.routeLocation;
             }
             return null;
 
@@ -138,7 +239,7 @@ class AppRouter extends _$AppRouter {
             return LoginPage.routeLocation;
         }
       },
-      error: (error, stack) {
+      error: (error, _) {
         if (kDebugMode) logger.e('Auth stream error: $error');
         return LoginPage.routeLocation;
       },

@@ -1,42 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_icons.dart';
+import '../../../core/constants/app_typography.dart';
 import '../../../domain/states/auth/auth_state.dart';
 import '../../../domain/usecases/auth/rest_auth_uc.dart';
+import '../../widgets/pitstop_input.dart';
 import 'register_page.dart';
 
-
-class _SocialDivider extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        const Expanded(child: Divider(color: AppColors.gray)),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(
-            'o continúa con',
-            style: TextStyle(
-              color: AppColors.black.withValues(alpha: 0.6),
-              fontSize: 12,
-            ),
-          ),
-        ),
-        const Expanded(child: Divider(color: AppColors.gray)),
-      ],
-    );
-  }
-}
-
 class LoginPage extends ConsumerStatefulWidget {
-  const LoginPage({super.key});
-
   static const String routeName = 'login';
   static const String routeLocation = '/login';
+
+  const LoginPage({super.key});
 
   @override
   ConsumerState<LoginPage> createState() => _LoginPageState();
@@ -44,188 +22,222 @@ class LoginPage extends ConsumerStatefulWidget {
 
 class _LoginPageState extends ConsumerState<LoginPage> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  bool _obscurePassword = true;
+  final _emailCtrl = TextEditingController();
+  final _passwordCtrl = TextEditingController();
+  bool _obscure = true;
+  UserRole _role = UserRole.customer;
 
   @override
   void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
+    _emailCtrl.dispose();
+    _passwordCtrl.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
-
+    if (!(_formKey.currentState?.validate() ?? false)) return;
     await ref.read(restAuthUCProvider.notifier).login(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
+          email: _emailCtrl.text.trim(),
+          password: _passwordCtrl.text,
+          role: _role,
         );
   }
 
   @override
   Widget build(BuildContext context) {
     final authAsync = ref.watch(restAuthUCProvider);
-    final auth = authAsync.value;
-
-    ref.listen<AsyncValue<AuthState>>(restAuthUCProvider, (_, next) {
-      if (next.value?.isAuthenticated == true) {
-        // TODO: navigate with GoRouter once routing is set up
-      }
-    });
+    final isLoading = authAsync.value?.isLoading ?? false;
+    final errorMsg =
+        authAsync.value?.hasError == true ? authAsync.value?.errorMessage : null;
 
     return Scaffold(
+      backgroundColor: AppColors.navy,
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+          child: Form(
+            key: _formKey,
             child: Wrap(
-              runSpacing: 32,
-              alignment: WrapAlignment.center,
+              runSpacing: 20,
               children: [
-                Text(
-                  'Inicia con tus datos',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontFamily: GoogleFonts.frijole().fontFamily,
-                        color: AppColors.black,
-                        fontWeight: FontWeight.bold,
+                // Logo + title
+                SizedBox(
+                  width: double.infinity,
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          color: AppColors.orange,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: const Icon(Symbols.garage, color: Colors.white, size: 30),
                       ),
-                  textAlign: TextAlign.center,
+                      const SizedBox(height: 12),
+                      Text('PitStop',
+                          style: AppTypography.heroTitle(color: AppColors.white)),
+                      const SizedBox(height: 6),
+                      Text('Bienvenido de nuevo',
+                          style: AppTypography.body(color: AppColors.textMuted)),
+                    ],
+                  ),
                 ),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Form(
-                      key: _formKey,
-                      child: Wrap(
-                        runSpacing: 16,
-                        children: [
-                          SizedBox(
-                            width: double.infinity,
-                            child: Text(
-                              'Iniciar sesión',
-                              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                    color: AppColors.black,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                          TextFormField(
-                            controller: _emailController,
-                            keyboardType: TextInputType.emailAddress,
-                            decoration: const InputDecoration(labelText: 'Correo electrónico'),
-                            validator: (v) =>
-                                v == null || !v.contains('@') ? 'Ingresa un correo válido' : null,
-                          ),
-                          TextFormField(
-                            controller: _passwordController,
-                            obscureText: _obscurePassword,
-                            decoration: InputDecoration(
-                              labelText: 'Contraseña',
-                              suffixIcon: IconButton(
-                                icon: Icon(
-                                  _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                                ),
-                                onPressed: () =>
-                                    setState(() => _obscurePassword = !_obscurePassword),
-                              ),
-                            ),
-                            validator: (v) =>
-                                v == null || v.length < 6 ? 'Mínimo 6 caracteres' : null,
-                          ),
-                          if (auth?.errorMessage != null)
-                            SizedBox(
-                              width: double.infinity,
-                              child: Text(
-                                auth!.errorMessage!,
-                                style: TextStyle(color: Theme.of(context).colorScheme.error),
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                          SizedBox(
-                            width: double.infinity,
-                            child: FilledButton(
-                              onPressed: (auth?.isLoading ?? false) ? null : _submit,
-                              child: (auth?.isLoading ?? false)
-                                  ? const SizedBox.square(
-                                      dimension: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: AppColors.white,
-                                      ),
-                                    )
-                                  : const Text(
-                                      'Iniciar sesión',
-                                      style: TextStyle(fontWeight: FontWeight.w600),
-                                    ),
-                            ),
-                          ),
-                          _SocialDivider(),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: OutlinedButton.icon(
-                                  onPressed: () {
-                                    // TODO: implement Google sign-in
-                                  },
-                                  icon: SvgPicture.string(
-                                    AppIcons.google,
-                                    width: 20,
-                                    height: 20,
-                                  ),
-                                  label: const Text('Google'),
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: OutlinedButton.icon(
-                                  onPressed: () {
-                                    // TODO: implement Apple sign-in
-                                  },
-                                  icon: SvgPicture.string(
-                                    AppIcons.apple,
-                                    width: 20,
-                                    height: 20,
-                                    colorFilter: const ColorFilter.mode(
-                                      AppColors.gray,
-                                      BlendMode.srcIn,
-                                    ),
-                                  ),
-                                  label: const Text('Apple'),
-                                ),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                '¿No tienes cuenta? ',
-                                style: TextStyle(color: AppColors.black.withValues(alpha: 0.7)),
-                              ),
-                              GestureDetector(
-                                onTap: () => Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => const RegisterPage(),
-                                  ),
-                                ),
-                                child: const Text(
-                                  'Regístrate',
-                                  style: TextStyle(
-                                    color: AppColors.blue,
-                                    fontWeight: FontWeight.bold,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
+
+                // Role selector
+                SizedBox(
+                  width: double.infinity,
+                  child: _RoleSelector(
+                    selected: _role,
+                    onChanged: (r) => setState(() => _role = r),
+                  ),
+                ),
+
+                // Email
+                SizedBox(
+                  width: double.infinity,
+                  child: PitStopInput(
+                    controller: _emailCtrl,
+                    hint: 'Correo electrónico',
+                    leadingIcon: Symbols.mail,
+                    keyboardType: TextInputType.emailAddress,
+                    dark: true,
+                    validator: (v) {
+                      if (v == null || v.isEmpty) return 'Ingresa tu correo';
+                      if (!v.contains('@')) return 'Correo inválido';
+                      return null;
+                    },
+                  ),
+                ),
+
+                // Password
+                SizedBox(
+                  width: double.infinity,
+                  child: PitStopInput(
+                    controller: _passwordCtrl,
+                    hint: 'Contraseña',
+                    leadingIcon: Symbols.lock,
+                    obscureText: _obscure,
+                    dark: true,
+                    trailing: IconButton(
+                      onPressed: () => setState(() => _obscure = !_obscure),
+                      icon: Icon(
+                        _obscure ? Symbols.visibility_off : Symbols.visibility,
+                        size: 20,
+                        color: AppColors.textMuted,
                       ),
                     ),
+                    validator: (v) {
+                      if (v == null || v.length < 6) return 'Mínimo 6 caracteres';
+                      return null;
+                    },
+                  ),
+                ),
+
+                // Forgot password
+                SizedBox(
+                  width: double.infinity,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                      onPressed: () {},
+                      child: Text(
+                        '¿Olvidaste tu contraseña?',
+                        style: AppTypography.inter(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.teal,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Error
+                if (errorMsg != null)
+                  SizedBox(
+                    width: double.infinity,
+                    child: Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.healthOverdueBg,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        errorMsg,
+                        style: AppTypography.inter(
+                            fontSize: 13, color: AppColors.healthOverdueRed),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+
+                // Sign in
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: isLoading ? null : _submit,
+                    child: isLoading
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2, color: Colors.white),
+                          )
+                        : const Text('Iniciar sesión'),
+                  ),
+                ),
+
+                // Divider
+                const SizedBox(width: double.infinity, child: _OrDivider()),
+
+                // Social
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    runSpacing: 12,
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: _SocialButton(
+                          label: 'Continuar con Google',
+                          icon: _googleIcon(),
+                        ),
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: _SocialButton(
+                          label: 'Continuar con Apple',
+                          icon: const Icon(Icons.apple,
+                              color: Colors.white, size: 20),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Footer
+                SizedBox(
+                  width: double.infinity,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('¿Nuevo en PitStop? ',
+                          style: AppTypography.body(color: AppColors.textMuted)),
+                      TextButton(
+                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                        onPressed: () => context.push(RegisterPage.routeLocation),
+                        child: Text(
+                          'Crear cuenta',
+                          style: AppTypography.inter(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.orange,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -235,4 +247,164 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       ),
     );
   }
+}
+
+// ── Role selector ──────────────────────────────────────────────────────────────
+
+class _RoleSelector extends StatelessWidget {
+  final UserRole selected;
+  final ValueChanged<UserRole> onChanged;
+
+  const _RoleSelector({required this.selected, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _RoleCard(
+            label: 'Cliente',
+            icon: Symbols.directions_car,
+            selected: selected == UserRole.customer,
+            onTap: () => onChanged(UserRole.customer),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _RoleCard(
+            label: 'Mecánico',
+            icon: Symbols.engineering,
+            selected: selected == UserRole.mechanic,
+            onTap: () => onChanged(UserRole.mechanic),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _RoleCard extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _RoleCard({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          color: AppColors.navyRaised,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: selected ? AppColors.orange : AppColors.navyBorder,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 26,
+                color: selected ? AppColors.orange : AppColors.textMuted),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              style: AppTypography.inter(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: selected ? AppColors.orange : AppColors.textMuted,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _OrDivider extends StatelessWidget {
+  const _OrDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Expanded(child: Divider(color: AppColors.navyBorder)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Text('o continúa con',
+              style: AppTypography.sublabel(color: AppColors.textFaint)),
+        ),
+        const Expanded(child: Divider(color: AppColors.navyBorder)),
+      ],
+    );
+  }
+}
+
+class _SocialButton extends StatelessWidget {
+  final String label;
+  final Widget icon;
+
+  const _SocialButton({required this.label, required this.icon});
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        backgroundColor: AppColors.navyRaised,
+        foregroundColor: AppColors.white,
+        side: const BorderSide(color: AppColors.navyBorder),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        minimumSize: const Size(double.infinity, 50),
+      ),
+      onPressed: () {},
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          icon,
+          const SizedBox(width: 10),
+          Text(
+            label,
+            style: AppTypography.inter(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: AppColors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+Widget _googleIcon() {
+  return Container(
+    width: 20,
+    height: 20,
+    decoration: BoxDecoration(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: const Center(
+      child: Text(
+        'G',
+        style: TextStyle(
+          color: AppColors.googleBlue,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ),
+  );
 }

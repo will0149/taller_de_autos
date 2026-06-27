@@ -33,7 +33,7 @@ final class RestAuthUCProvider
   RestAuthUC create() => RestAuthUC();
 }
 
-String _$restAuthUCHash() => r'69af153cf86a0cfbe8a655668f23032093029f6f';
+String _$restAuthUCHash() => r'4390b40e793d8fb389643cb8bb7d3d4d5b468d9a';
 
 abstract class _$RestAuthUC extends $AsyncNotifier<AuthState> {
   FutureOr<AuthState> build();

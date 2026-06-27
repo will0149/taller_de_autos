@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
+<style>
+  body { background:#e9edf1; margin:0; -webkit-font-smoothing:antialiased; }
+  .ms { font-family:'Material Symbols Outlined'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; direction:ltr; }
+  .fill { font-variation-settings:'FILL' 1; }
+</style>
+</helmet>
+
+<div style="position:absolute;left:80px;top:24px;font:800 28px Inter,sans-serif;color:#0D1B2A;letter-spacing:-0.02em">PitStop<span style="color:#FF6B35">.</span> <span style="font:500 15px Inter,sans-serif;color:#6B7785;letter-spacing:0">Appointment management for auto repair shops</span></div>
+
+<!-- ===================== SECTION A: ONBOARDING & AUTH ===================== -->
+<div style="position:absolute;left:80px;top:80px;font:700 20px Inter,sans-serif;color:#0D1B2A">Onboarding &amp; Auth</div>
+
+<!-- ONBOARDING 1 -->
+<div style="position:absolute;left:80px;top:130px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Onboarding · 1</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#0D1B2A;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#fff;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="display:flex;justify-content:flex-end;padding:8px 28px 0"><span style="font:600 14px Inter,sans-serif;color:#6B7785">Skip</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 36px;gap:40px">
+      <div style="width:230px;height:230px;border-radius:32px;background:repeating-linear-gradient(135deg,#16263A,#16263A 11px,#1b2e44 11px,#1b2e44 22px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.06)"><span class="ms" style="font-size:96px;color:#FF6B35">garage</span></div>
+      <div style="text-align:center">
+        <div style="font:800 27px Inter,sans-serif;color:#fff;letter-spacing:-0.02em;margin-bottom:14px">Manage your garage</div>
+        <div style="font:400 15px/1.6 Inter,sans-serif;color:#9aa7b4">Keep every vehicle, its specs and service history in one organized place.</div>
+      </div>
+    </div>
+    <div style="padding:0 36px 48px;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;gap:8px;justify-content:center"><div style="width:26px;height:7px;border-radius:4px;background:#FF6B35"></div><div style="width:7px;height:7px;border-radius:4px;background:#2b3b4d"></div><div style="width:7px;height:7px;border-radius:4px;background:#2b3b4d"></div></div>
+      <div style="height:56px;border-radius:16px;background:#FF6B35;display:flex;align-items:center;justify-content:center;font:700 16px Inter,sans-serif;color:#fff;box-shadow:0 12px 30px -8px rgba(255,107,53,.6)">Next</div>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING 2 -->
+<div style="position:absolute;left:530px;top:130px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Onboarding · 2</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#0D1B2A;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#fff;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="display:flex;justify-content:flex-end;padding:8px 28px 0"><span style="font:600 14px Inter,sans-serif;color:#6B7785">Skip</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 36px;gap:40px">
+      <div style="width:230px;height:230px;border-radius:32px;background:repeating-linear-gradient(135deg,#16263A,#16263A 11px,#1b2e44 11px,#1b2e44 22px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.06)"><span class="ms" style="font-size:96px;color:#00C2CB">event_available</span></div>
+      <div style="text-align:center">
+        <div style="font:800 27px Inter,sans-serif;color:#fff;letter-spacing:-0.02em;margin-bottom:14px">Schedule in seconds</div>
+        <div style="font:400 15px/1.6 Inter,sans-serif;color:#9aa7b4">Book maintenance, oil changes and repairs with a few taps. Pick a slot that works.</div>
+      </div>
+    </div>
+    <div style="padding:0 36px 48px;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;gap:8px;justify-content:center"><div style="width:7px;height:7px;border-radius:4px;background:#2b3b4d"></div><div style="width:26px;height:7px;border-radius:4px;background:#FF6B35"></div><div style="width:7px;height:7px;border-radius:4px;background:#2b3b4d"></div></div>
+      <div style="height:56px;border-radius:16px;background:#FF6B35;display:flex;align-items:center;justify-content:center;font:700 16px Inter,sans-serif;color:#fff;box-shadow:0 12px 30px -8px rgba(255,107,53,.6)">Next</div>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING 3 -->
+<div style="position:absolute;left:980px;top:130px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Onboarding · 3</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#0D1B2A;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#fff;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="height:30px"></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 36px;gap:40px">
+      <div style="width:230px;height:230px;border-radius:32px;background:repeating-linear-gradient(135deg,#16263A,#16263A 11px,#1b2e44 11px,#1b2e44 22px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.06)"><span class="ms" style="font-size:96px;color:#FF6B35">notifications_active</span></div>
+      <div style="text-align:center">
+        <div style="font:800 27px Inter,sans-serif;color:#fff;letter-spacing:-0.02em;margin-bottom:14px">Stay on top of maintenance</div>
+        <div style="font:400 15px/1.6 Inter,sans-serif;color:#9aa7b4">Smart reminders tell you exactly when each car is due — before small issues get big.</div>
+      </div>
+    </div>
+    <div style="padding:0 36px 48px;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;gap:8px;justify-content:center"><div style="width:7px;height:7px;border-radius:4px;background:#2b3b4d"></div><div style="width:7px;height:7px;border-radius:4px;background:#2b3b4d"></div><div style="width:26px;height:7px;border-radius:4px;background:#FF6B35"></div></div>
+      <div style="height:56px;border-radius:16px;background:#FF6B35;display:flex;align-items:center;justify-content:center;font:700 16px Inter,sans-serif;color:#fff;box-shadow:0 12px 30px -8px rgba(255,107,53,.6)">Get started</div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN / ROLE SELECT -->
+<div style="position:absolute;left:1430px;top:130px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Login · Role select</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#0D1B2A;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#fff;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="flex:1;display:flex;flex-direction:column;padding:24px 32px 40px">
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;margin-bottom:6px"><span class="ms fill" style="font-size:30px;color:#FF6B35">build_circle</span><span style="font:800 24px Inter,sans-serif;color:#fff">PitStop</span></div>
+      <div style="font:800 26px Inter,sans-serif;color:#fff;letter-spacing:-0.02em;margin-top:28px">Welcome back</div>
+      <div style="font:400 14px Inter,sans-serif;color:#9aa7b4;margin-top:6px">Sign in to manage your appointments.</div>
+
+      <div style="font:600 12px Inter,sans-serif;color:#7e8b99;text-transform:uppercase;letter-spacing:0.06em;margin-top:30px;margin-bottom:10px">I am a</div>
+      <div style="display:flex;gap:12px">
+        <div style="flex:1;border-radius:16px;padding:16px 12px;background:#16263A;border:2px solid #FF6B35;display:flex;flex-direction:column;align-items:center;gap:8px"><span class="ms fill" style="font-size:26px;color:#FF6B35">person</span><span style="font:700 14px Inter,sans-serif;color:#fff">Customer</span></div>
+        <div style="flex:1;border-radius:16px;padding:16px 12px;background:#16263A;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:8px"><span class="ms" style="font-size:26px;color:#9aa7b4">engineering</span><span style="font:600 14px Inter,sans-serif;color:#9aa7b4">Mechanic</span></div>
+      </div>
+
+      <div style="margin-top:24px;display:flex;flex-direction:column;gap:14px">
+        <div style="height:54px;border-radius:14px;background:#16263A;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid #25384c"><span class="ms" style="font-size:20px;color:#6B7785">mail</span><span style="font:400 15px Inter,sans-serif;color:#c7d0d9">marcus.reyes@email.com</span></div>
+        <div style="height:54px;border-radius:14px;background:#16263A;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid #25384c"><span class="ms" style="font-size:20px;color:#6B7785">lock</span><span style="font:400 15px Inter,sans-serif;color:#c7d0d9;letter-spacing:3px">••••••••</span><span class="ms" style="font-size:20px;color:#6B7785;margin-left:auto">visibility_off</span></div>
+      </div>
+      <div style="text-align:right;margin-top:12px;font:600 13px Inter,sans-serif;color:#00C2CB">Forgot password?</div>
+
+      <div style="height:56px;border-radius:16px;background:#FF6B35;display:flex;align-items:center;justify-content:center;font:700 16px Inter,sans-serif;color:#fff;margin-top:18px;box-shadow:0 12px 30px -8px rgba(255,107,53,.6)">Sign in</div>
+      <div style="display:flex;align-items:center;gap:10px;margin:18px 0 14px"><div style="flex:1;height:1px;background:#25384c"></div><span style="font:500 11px Inter,sans-serif;color:#7e8b99">or continue with</span><div style="flex:1;height:1px;background:#25384c"></div></div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1;height:50px;border-radius:14px;background:#16263A;border:1px solid #25384c;display:flex;align-items:center;justify-content:center;gap:9px"><span style="width:20px;height:20px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font:800 12px Inter,sans-serif;color:#4285F4">G</span><span style="font:600 14px Inter,sans-serif;color:#fff">Google</span></div>
+        <div style="flex:1;height:50px;border-radius:14px;background:#16263A;border:1px solid #25384c;display:flex;align-items:center;justify-content:center;gap:9px"><span class="ms fill" style="font-size:21px;color:#fff">cloud</span><span style="font:600 14px Inter,sans-serif;color:#fff">iCloud</span></div>
+      </div>
+      <div style="text-align:center;margin-top:auto;font:400 14px Inter,sans-serif;color:#9aa7b4">New to PitStop? <span style="color:#FF6B35;font-weight:700">Create account</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div style="position:absolute;left:1880px;top:130px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Register · Create account</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#0D1B2A;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#fff;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="flex:1;display:flex;flex-direction:column;padding:14px 32px 32px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><span class="ms" style="font-size:24px;color:#fff">arrow_back</span><span style="font:600 14px Inter,sans-serif;color:#9aa7b4">Step 1 of 1</span></div>
+      <div style="font:800 26px Inter,sans-serif;color:#fff;letter-spacing:-0.02em;margin-top:14px">Create your account</div>
+      <div style="font:400 14px Inter,sans-serif;color:#9aa7b4;margin-top:6px">Join PitStop in under a minute.</div>
+
+      <div style="font:600 12px Inter,sans-serif;color:#7e8b99;text-transform:uppercase;letter-spacing:0.06em;margin-top:18px;margin-bottom:10px">I am a</div>
+      <div style="display:flex;gap:12px">
+        <div style="flex:1;border-radius:16px;padding:14px 12px;background:#16263A;border:2px solid #FF6B35;display:flex;flex-direction:column;align-items:center;gap:7px"><span class="ms fill" style="font-size:24px;color:#FF6B35">person</span><span style="font:700 13px Inter,sans-serif;color:#fff">Customer</span></div>
+        <div style="flex:1;border-radius:16px;padding:14px 12px;background:#16263A;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:7px"><span class="ms" style="font-size:24px;color:#9aa7b4">engineering</span><span style="font:600 13px Inter,sans-serif;color:#9aa7b4">Mechanic</span></div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:11px">
+        <div style="height:52px;border-radius:14px;background:#16263A;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid #25384c"><span class="ms" style="font-size:20px;color:#6B7785">badge</span><span style="font:400 15px Inter,sans-serif;color:#c7d0d9">Marcus Reyes</span></div>
+        <div style="height:52px;border-radius:14px;background:#16263A;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid #25384c"><span class="ms" style="font-size:20px;color:#6B7785">mail</span><span style="font:400 15px Inter,sans-serif;color:#c7d0d9">marcus.reyes@email.com</span></div>
+        <div style="height:52px;border-radius:14px;background:#16263A;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid #25384c"><span class="ms" style="font-size:20px;color:#6B7785">call</span><span style="font:400 15px Inter,sans-serif;color:#c7d0d9">+1 (555) 204-8890</span></div>
+        <div style="height:52px;border-radius:14px;background:#16263A;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid #25384c"><span class="ms" style="font-size:20px;color:#6B7785">lock</span><span style="font:400 15px Inter,sans-serif;color:#c7d0d9;letter-spacing:3px">••••••••</span><span class="ms" style="font-size:20px;color:#6B7785;margin-left:auto">visibility_off</span></div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-top:13px"><span class="ms fill" style="font-size:22px;color:#00C2CB">check_box</span><span style="font:400 12px/1.4 Inter,sans-serif;color:#9aa7b4">I agree to the <span style="color:#00C2CB;font-weight:600">Terms</span> &amp; <span style="color:#00C2CB;font-weight:600">Privacy Policy</span></span></div>
+
+      <div style="height:54px;border-radius:16px;background:#FF6B35;display:flex;align-items:center;justify-content:center;font:700 16px Inter,sans-serif;color:#fff;margin-top:14px;box-shadow:0 12px 30px -8px rgba(255,107,53,.6)">Create account</div>
+      <div style="display:flex;align-items:center;gap:10px;margin:13px 0"><div style="flex:1;height:1px;background:#25384c"></div><span style="font:500 11px Inter,sans-serif;color:#7e8b99">or sign up with</span><div style="flex:1;height:1px;background:#25384c"></div></div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1;height:48px;border-radius:14px;background:#16263A;border:1px solid #25384c;display:flex;align-items:center;justify-content:center;gap:9px"><span style="width:20px;height:20px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font:800 12px Inter,sans-serif;color:#4285F4">G</span><span style="font:600 14px Inter,sans-serif;color:#fff">Google</span></div>
+        <div style="flex:1;height:48px;border-radius:14px;background:#16263A;border:1px solid #25384c;display:flex;align-items:center;justify-content:center;gap:9px"><span class="ms fill" style="font-size:21px;color:#fff">cloud</span><span style="font:600 14px Inter,sans-serif;color:#fff">iCloud</span></div>
+      </div>
+      <div style="text-align:center;margin-top:auto;font:400 14px Inter,sans-serif;color:#9aa7b4">Already have an account? <span style="color:#FF6B35;font-weight:700">Sign in</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SECTION B: CUSTOMER ===================== -->
+<div style="position:absolute;left:80px;top:1034px;font:700 20px Inter,sans-serif;color:#0D1B2A">Customer</div>
+
+<!-- HOME / DASHBOARD -->
+<div style="position:absolute;left:80px;top:1090px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Home · Dashboard</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#F4F6F8;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#0D1B2A;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="flex:1;overflow:hidden;padding:14px 20px 0">
+      <!-- greeting -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <div><div style="font:400 13px Inter,sans-serif;color:#6B7785">Good morning</div><div style="font:800 22px Inter,sans-serif;color:#0D1B2A;letter-spacing:-0.02em">Marcus Reyes</div></div>
+        <div style="position:relative"><div style="width:46px;height:46px;border-radius:50%;background:#0D1B2A;display:flex;align-items:center;justify-content:center;font:700 16px Inter,sans-serif;color:#fff">MR</div><div style="position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#FF6B35;border:2px solid #F4F6F8"></div></div>
+      </div>
+      <!-- upcoming appointment -->
+      <div style="border-radius:20px;background:#0D1B2A;padding:18px;margin-bottom:22px;position:relative;overflow:hidden">
+        <div style="position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,107,53,.14)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span style="font:600 12px Inter,sans-serif;color:#9aa7b4;text-transform:uppercase;letter-spacing:0.05em">Upcoming</span><span style="font:700 11px Inter,sans-serif;color:#0D1B2A;background:#00C2CB;padding:4px 10px;border-radius:20px">CONFIRMED</span></div>
+        <div style="display:flex;align-items:center;gap:12px"><span class="ms fill" style="font-size:34px;color:#FF6B35">directions_car</span><div><div style="font:700 17px Inter,sans-serif;color:#fff">Toyota Land Cruiser</div><div style="font:400 13px Inter,sans-serif;color:#9aa7b4">Oil change &amp; inspection</div></div></div>
+        <div style="height:1px;background:rgba(255,255,255,.08);margin:14px 0"></div>
+        <div style="display:flex;gap:20px"><div style="display:flex;align-items:center;gap:7px;font:600 13px Inter,sans-serif;color:#c7d0d9"><span class="ms" style="font-size:17px;color:#FF6B35">calendar_today</span>Jul 2, 2026</div><div style="display:flex;align-items:center;gap:7px;font:600 13px Inter,sans-serif;color:#c7d0d9"><span class="ms" style="font-size:17px;color:#FF6B35">schedule</span>9:30 AM</div></div>
+      </div>
+      <!-- my garage -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font:700 16px Inter,sans-serif;color:#0D1B2A">My Garage</span><span style="font:600 13px Inter,sans-serif;color:#FF6B35">See all</span></div>
+      <div style="display:flex;gap:12px;overflow:hidden;margin-bottom:22px">
+        <div style="min-width:158px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px -8px rgba(13,27,42,.2)">
+          <div style="height:74px;border-radius:12px;background:repeating-linear-gradient(135deg,#e4e9ed,#e4e9ed 8px,#edf1f4 8px,#edf1f4 16px);display:flex;align-items:center;justify-content:center;margin-bottom:10px"><span style="font:500 10px 'JetBrains Mono',monospace;color:#9aa7b4">vehicle photo</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:700 13px Inter,sans-serif;color:#0D1B2A">Land Cruiser</span><span style="width:9px;height:9px;border-radius:50%;background:#1FB87A"></span></div>
+          <div style="font:500 11px 'JetBrains Mono',monospace;color:#6B7785;margin-top:3px">ABC-1234</div>
+        </div>
+        <div style="min-width:158px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px -8px rgba(13,27,42,.2)">
+          <div style="height:74px;border-radius:12px;background:repeating-linear-gradient(135deg,#e4e9ed,#e4e9ed 8px,#edf1f4 8px,#edf1f4 16px);display:flex;align-items:center;justify-content:center;margin-bottom:10px"><span style="font:500 10px 'JetBrains Mono',monospace;color:#9aa7b4">vehicle photo</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:700 13px Inter,sans-serif;color:#0D1B2A">Civic</span><span style="width:9px;height:9px;border-radius:50%;background:#F5A623"></span></div>
+          <div style="font:500 11px 'JetBrains Mono',monospace;color:#6B7785;margin-top:3px">HND-507</div>
+        </div>
+        <div style="min-width:60px;background:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:24px;color:#FF6B35">add</span></div>
+      </div>
+      <!-- promotions -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font:700 16px Inter,sans-serif;color:#0D1B2A">Promotions</span></div>
+      <div style="display:flex;gap:12px;overflow:hidden">
+        <div style="min-width:230px;border-radius:18px;background:linear-gradient(120deg,#FF6B35,#ff8a5f);padding:16px;position:relative;overflow:hidden"><div style="position:absolute;right:-10px;bottom:-14px;font-size:70px;color:rgba(255,255,255,.18)" class="ms fill">local_offer</div><div style="font:800 20px Inter,sans-serif;color:#fff">20% off</div><div style="font:600 13px Inter,sans-serif;color:#fff;opacity:.95">oil change this month</div></div>
+        <div style="min-width:170px;border-radius:18px;background:#00C2CB;padding:16px"><div style="font:800 17px Inter,sans-serif;color:#06343a">Free</div><div style="font:600 12px Inter,sans-serif;color:#06343a">brake check</div></div>
+      </div>
+    </div>
+    <!-- bottom nav -->
+    <div style="height:78px;background:#fff;border-top:1px solid #e7ebef;display:flex;align-items:center;padding:0 14px;box-shadow:0 -4px 20px -10px rgba(13,27,42,.15)">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms fill" style="font-size:24px;color:#FF6B35">home</span><span style="font:600 10px Inter,sans-serif;color:#FF6B35">Home</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">garage</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Garage</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">calendar_add_on</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Schedule</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">person</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MY GARAGE -->
+<div style="position:absolute;left:530px;top:1090px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">My Garage</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#F4F6F8;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#0D1B2A;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="flex:1;overflow:hidden;padding:10px 20px 0;position:relative">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div style="font:800 24px Inter,sans-serif;color:#0D1B2A;letter-spacing:-0.02em">My Garage</div><span style="font:600 12px Inter,sans-serif;color:#6B7785">3 vehicles</span></div>
+      <!-- vehicle row card -->
+      <div style="background:#fff;border-radius:20px;padding:14px;margin-bottom:14px;display:flex;gap:14px;box-shadow:0 4px 16px -10px rgba(13,27,42,.25)">
+        <div style="width:88px;height:88px;border-radius:14px;background:repeating-linear-gradient(135deg,#e4e9ed,#e4e9ed 8px,#edf1f4 8px,#edf1f4 16px);flex-shrink:0;display:flex;align-items:center;justify-content:center"><span style="font:500 9px 'JetBrains Mono',monospace;color:#9aa7b4">photo</span></div>
+        <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:start"><div style="font:700 16px Inter,sans-serif;color:#0D1B2A">Toyota Land Cruiser</div></div><div style="font:400 13px Inter,sans-serif;color:#6B7785;margin-top:2px">Prado · 2021</div><div style="font:500 12px 'JetBrains Mono',monospace;color:#0D1B2A;background:#F4F6F8;display:inline-block;padding:3px 8px;border-radius:6px;margin-top:8px">ABC-1234</div><div style="margin-top:8px"><span style="font:700 10px Inter,sans-serif;color:#0e7a4f;background:rgba(31,184,122,.14);padding:4px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:4px"><span class="ms fill" style="font-size:13px">check_circle</span>OK</span></div></div>
+      </div>
+      <div style="background:#fff;border-radius:20px;padding:14px;margin-bottom:14px;display:flex;gap:14px;box-shadow:0 4px 16px -10px rgba(13,27,42,.25)">
+        <div style="width:88px;height:88px;border-radius:14px;background:repeating-linear-gradient(135deg,#e4e9ed,#e4e9ed 8px,#edf1f4 8px,#edf1f4 16px);flex-shrink:0;display:flex;align-items:center;justify-content:center"><span style="font:500 9px 'JetBrains Mono',monospace;color:#9aa7b4">photo</span></div>
+        <div style="flex:1;min-width:0"><div style="font:700 16px Inter,sans-serif;color:#0D1B2A">Honda Civic</div><div style="font:400 13px Inter,sans-serif;color:#6B7785;margin-top:2px">Sport · 2022</div><div style="font:500 12px 'JetBrains Mono',monospace;color:#0D1B2A;background:#F4F6F8;display:inline-block;padding:3px 8px;border-radius:6px;margin-top:8px">HND-507</div><div style="margin-top:8px"><span style="font:700 10px Inter,sans-serif;color:#9a6a00;background:rgba(245,166,35,.16);padding:4px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:4px"><span class="ms fill" style="font-size:13px">schedule</span>DUE SOON</span></div></div>
+      </div>
+      <div style="background:#fff;border-radius:20px;padding:14px;display:flex;gap:14px;box-shadow:0 4px 16px -10px rgba(13,27,42,.25)">
+        <div style="width:88px;height:88px;border-radius:14px;background:repeating-linear-gradient(135deg,#e4e9ed,#e4e9ed 8px,#edf1f4 8px,#edf1f4 16px);flex-shrink:0;display:flex;align-items:center;justify-content:center"><span style="font:500 9px 'JetBrains Mono',monospace;color:#9aa7b4">photo</span></div>
+        <div style="flex:1;min-width:0"><div style="font:700 16px Inter,sans-serif;color:#0D1B2A">Ford F-150</div><div style="font:400 13px Inter,sans-serif;color:#6B7785;margin-top:2px">XLT · 2019</div><div style="font:500 12px 'JetBrains Mono',monospace;color:#0D1B2A;background:#F4F6F8;display:inline-block;padding:3px 8px;border-radius:6px;margin-top:8px">TRK-882</div><div style="margin-top:8px"><span style="font:700 10px Inter,sans-serif;color:#b4282d;background:rgba(229,72,77,.14);padding:4px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:4px"><span class="ms fill" style="font-size:13px">error</span>OVERDUE</span></div></div>
+      </div>
+      <!-- FAB -->
+      <div style="position:absolute;right:22px;bottom:22px;width:58px;height:58px;border-radius:18px;background:#FF6B35;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -8px rgba(255,107,53,.6)"><span class="ms" style="font-size:30px;color:#fff">add</span></div>
+    </div>
+    <div style="height:78px;background:#fff;border-top:1px solid #e7ebef;display:flex;align-items:center;padding:0 14px">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">home</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Home</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms fill" style="font-size:24px;color:#FF6B35">garage</span><span style="font:600 10px Inter,sans-serif;color:#FF6B35">Garage</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">calendar_add_on</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Schedule</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">person</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VEHICLE DETAIL -->
+<div style="position:absolute;left:980px;top:1090px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Vehicle Detail</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#F4F6F8;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#0D1B2A;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="flex:1;overflow:hidden">
+      <!-- header -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 20px 0"><span class="ms" style="font-size:26px;color:#0D1B2A">arrow_back</span><span style="font:700 15px Inter,sans-serif;color:#0D1B2A">Vehicle</span><span class="ms" style="font-size:24px;color:#0D1B2A">edit</span></div>
+      <!-- hero photo -->
+      <div style="height:170px;margin:14px 20px 0;border-radius:20px;background:repeating-linear-gradient(135deg,#e4e9ed,#e4e9ed 10px,#edf1f4 10px,#edf1f4 20px);display:flex;align-items:center;justify-content:center;position:relative">
+        <span style="font:500 11px 'JetBrains Mono',monospace;color:#9aa7b4">vehicle photo</span>
+        <span style="position:absolute;top:12px;right:12px;font:700 10px Inter,sans-serif;color:#0e7a4f;background:#fff;padding:5px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:4px"><span class="ms fill" style="font-size:13px">check_circle</span>HEALTH OK</span>
+      </div>
+      <div style="padding:14px 20px 0"><div style="font:800 22px Inter,sans-serif;color:#0D1B2A;letter-spacing:-0.02em">Toyota Land Cruiser Prado</div><div style="font:500 13px 'JetBrains Mono',monospace;color:#6B7785;margin-top:4px">2021 · ABC-1234</div></div>
+      <!-- spec sheet -->
+      <div style="margin:16px 20px 0;background:#fff;border-radius:20px;padding:6px 18px;box-shadow:0 4px 16px -10px rgba(13,27,42,.25)">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eef1f4"><span style="font:400 13px Inter,sans-serif;color:#6B7785;display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:18px;color:#FF6B35">settings</span>Engine</span><span style="font:600 13px Inter,sans-serif;color:#0D1B2A">2.8L Turbo Diesel</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eef1f4"><span style="font:400 13px Inter,sans-serif;color:#6B7785;display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:18px;color:#FF6B35">speed</span>Mileage</span><span style="font:600 13px 'JetBrains Mono',monospace;color:#0D1B2A">68,420 km</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eef1f4"><span style="font:400 13px Inter,sans-serif;color:#6B7785;display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:18px;color:#FF6B35">tag</span>VIN</span><span style="font:600 12px 'JetBrains Mono',monospace;color:#0D1B2A">JTEBH3...90X4471</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eef1f4"><span style="font:400 13px Inter,sans-serif;color:#6B7785;display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:18px;color:#FF6B35">local_gas_station</span>Fuel</span><span style="font:600 13px Inter,sans-serif;color:#0D1B2A">Diesel</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eef1f4"><span style="font:400 13px Inter,sans-serif;color:#6B7785;display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:18px;color:#FF6B35">manufacturing</span>Transmission</span><span style="font:600 13px Inter,sans-serif;color:#0D1B2A">6-spd Auto</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0"><span style="font:400 13px Inter,sans-serif;color:#6B7785;display:flex;align-items:center;gap:9px"><span class="ms" style="font-size:18px;color:#FF6B35">history</span>Last service</span><span style="font:600 13px Inter,sans-serif;color:#0D1B2A">Mar 14, 2026</span></div>
+      </div>
+      <div style="margin:16px 20px 0;height:54px;border-radius:16px;background:#0D1B2A;display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px Inter,sans-serif;color:#fff"><span class="ms" style="font-size:20px;color:#FF6B35">calendar_add_on</span>Schedule service</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE APPOINTMENT -->
+<div style="position:absolute;left:1430px;top:1090px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Schedule Appointment</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#F4F6F8;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#0D1B2A;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="flex:1;overflow:hidden;padding:6px 20px 0">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><span class="ms" style="font-size:24px;color:#0D1B2A">arrow_back</span><span style="font:800 20px Inter,sans-serif;color:#0D1B2A;letter-spacing:-0.02em">New appointment</span></div>
+      <!-- progress -->
+      <div style="display:flex;align-items:center;gap:6px;margin:14px 0 18px">
+        <div style="flex:1;height:5px;border-radius:3px;background:#FF6B35"></div><div style="flex:1;height:5px;border-radius:3px;background:#FF6B35"></div><div style="flex:1;height:5px;border-radius:3px;background:#FF6B35"></div><div style="flex:1;height:5px;border-radius:3px;background:#dde3e8"></div><div style="flex:1;height:5px;border-radius:3px;background:#dde3e8"></div>
+      </div>
+      <!-- step 1 vehicle -->
+      <div style="font:700 12px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Vehicle</div>
+      <div style="background:#0D1B2A;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:18px"><span class="ms fill" style="font-size:26px;color:#FF6B35">directions_car</span><div style="flex:1"><div style="font:700 14px Inter,sans-serif;color:#fff">Toyota Land Cruiser</div><div style="font:500 11px 'JetBrains Mono',monospace;color:#9aa7b4">ABC-1234</div></div><span class="ms fill" style="font-size:22px;color:#00C2CB">check_circle</span></div>
+      <!-- step 2 service -->
+      <div style="font:700 12px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Service type</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+        <span style="font:600 12px Inter,sans-serif;color:#fff;background:#FF6B35;padding:8px 14px;border-radius:20px">Oil Change</span>
+        <span style="font:600 12px Inter,sans-serif;color:#0D1B2A;background:#fff;padding:8px 14px;border-radius:20px;border:1px solid #e3e8ec">Maintenance</span>
+        <span style="font:600 12px Inter,sans-serif;color:#0D1B2A;background:#fff;padding:8px 14px;border-radius:20px;border:1px solid #e3e8ec">Brakes</span>
+        <span style="font:600 12px Inter,sans-serif;color:#0D1B2A;background:#fff;padding:8px 14px;border-radius:20px;border:1px solid #e3e8ec">Electrical</span>
+        <span style="font:600 12px Inter,sans-serif;color:#0D1B2A;background:#fff;padding:8px 14px;border-radius:20px;border:1px solid #e3e8ec">AC</span>
+        <span style="font:600 12px Inter,sans-serif;color:#0D1B2A;background:#fff;padding:8px 14px;border-radius:20px;border:1px solid #e3e8ec">Tires</span>
+      </div>
+      <!-- step 3 date -->
+      <div style="font:700 12px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Date &amp; time</div>
+      <div style="background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 16px -10px rgba(13,27,42,.25)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font:700 13px Inter,sans-serif;color:#0D1B2A">July 2026</span><div style="display:flex;gap:10px"><span class="ms" style="font-size:18px;color:#9aa7b4">chevron_left</span><span class="ms" style="font-size:18px;color:#0D1B2A">chevron_right</span></div></div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font:600 10px Inter,sans-serif;color:#9aa7b4;margin-bottom:4px"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font:500 12px Inter,sans-serif;color:#0D1B2A">
+          <span style="padding:5px 0;color:#c3cad1">29</span><span style="padding:5px 0;color:#c3cad1">30</span><span style="padding:5px 0">1</span><span style="padding:5px 0;background:#FF6B35;color:#fff;border-radius:8px">2</span><span style="padding:5px 0">3</span><span style="padding:5px 0">4</span><span style="padding:5px 0">5</span>
+          <span style="padding:5px 0">6</span><span style="padding:5px 0">7</span><span style="padding:5px 0">8</span><span style="padding:5px 0">9</span><span style="padding:5px 0">10</span><span style="padding:5px 0">11</span><span style="padding:5px 0">12</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px"><span style="flex:1;text-align:center;font:600 12px Inter,sans-serif;color:#9aa7b4;background:#F4F6F8;padding:8px 0;border-radius:10px">8:00</span><span style="flex:1;text-align:center;font:700 12px Inter,sans-serif;color:#fff;background:#0D1B2A;padding:8px 0;border-radius:10px">9:30</span><span style="flex:1;text-align:center;font:600 12px Inter,sans-serif;color:#0D1B2A;background:#F4F6F8;padding:8px 0;border-radius:10px">11:00</span><span style="flex:1;text-align:center;font:600 12px Inter,sans-serif;color:#0D1B2A;background:#F4F6F8;padding:8px 0;border-radius:10px">2:00</span></div>
+      </div>
+    </div>
+    <div style="padding:14px 20px 26px;background:#F4F6F8"><div style="height:56px;border-radius:16px;background:#FF6B35;display:flex;align-items:center;justify-content:center;font:700 16px Inter,sans-serif;color:#fff;box-shadow:0 12px 30px -8px rgba(255,107,53,.5)">Continue</div></div>
+  </div>
+</div>
+
+<!-- APPOINTMENT DETAIL (CUSTOMER) -->
+<div style="position:absolute;left:1880px;top:1090px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Appointment Detail · Customer</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#F4F6F8;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#0D1B2A;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="flex:1;overflow:hidden;padding:6px 20px 0">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><span class="ms" style="font-size:24px;color:#0D1B2A">arrow_back</span><span style="font:700 15px Inter,sans-serif;color:#0D1B2A">Appointment</span><span class="ms" style="font-size:22px;color:#0D1B2A">more_horiz</span></div>
+      <!-- vehicle -->
+      <div style="background:#0D1B2A;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px"><div style="width:52px;height:52px;border-radius:12px;background:repeating-linear-gradient(135deg,#1b2e44,#1b2e44 6px,#22384f 6px,#22384f 12px);display:flex;align-items:center;justify-content:center"><span class="ms fill" style="font-size:26px;color:#FF6B35">directions_car</span></div><div style="flex:1"><div style="font:700 16px Inter,sans-serif;color:#fff">Land Cruiser Prado</div><div style="font:500 12px Inter,sans-serif;color:#9aa7b4">Oil change &amp; inspection</div></div><span style="font:700 10px Inter,sans-serif;color:#06343a;background:#00C2CB;padding:5px 10px;border-radius:20px">IN PROGRESS</span></div>
+      <!-- stepper -->
+      <div style="background:#fff;border-radius:18px;padding:18px 18px 6px;box-shadow:0 4px 16px -10px rgba(13,27,42,.2);margin-bottom:14px">
+        <div style="display:flex;gap:14px"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:22px;height:22px;border-radius:50%;background:#1FB87A;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="ms fill" style="font-size:14px;color:#fff">check</span></div><div style="width:2px;flex:1;min-height:18px;background:#1FB87A"></div></div><div style="padding-bottom:18px"><div style="font:700 14px Inter,sans-serif;color:#0D1B2A;line-height:22px">Scheduled</div><div style="font:400 11px Inter,sans-serif;color:#9aa7b4;margin-top:1px">Jul 2, 9:30 AM</div></div></div>
+        <div style="display:flex;gap:14px"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:22px;height:22px;border-radius:50%;background:#FF6B35;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px rgba(255,107,53,.16)"><span class="ms fill" style="font-size:13px;color:#fff">build</span></div><div style="width:2px;flex:1;min-height:18px;background:#e3e8ec"></div></div><div style="padding-bottom:18px"><div style="font:700 14px Inter,sans-serif;color:#0D1B2A;line-height:22px">In Progress</div><div style="font:400 11px Inter,sans-serif;color:#FF6B35;margin-top:1px">Working on it now</div></div></div>
+        <div style="display:flex;gap:14px"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #d6dde3;flex-shrink:0"></div><div style="width:2px;flex:1;min-height:18px;background:#e3e8ec"></div></div><div style="padding-bottom:18px"><div style="font:600 14px Inter,sans-serif;color:#9aa7b4;line-height:22px">Ready</div></div></div>
+        <div style="display:flex;gap:14px"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #d6dde3;flex-shrink:0"></div></div><div style="padding-bottom:12px"><div style="font:600 14px Inter,sans-serif;color:#9aa7b4;line-height:22px">Completed</div></div></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:14px">
+        <div style="flex:1;background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 16px -10px rgba(13,27,42,.2)"><div style="font:400 11px Inter,sans-serif;color:#9aa7b4">Est. pickup</div><div style="font:800 16px Inter,sans-serif;color:#0D1B2A;margin-top:2px">2:30 PM</div></div>
+        <div style="flex:1;background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 16px -10px rgba(13,27,42,.2)"><div style="font:400 11px Inter,sans-serif;color:#9aa7b4">Total est.</div><div style="font:800 16px Inter,sans-serif;color:#0D1B2A;margin-top:2px">$238.00</div></div>
+      </div>
+      <!-- mechanic notes -->
+      <div style="background:#fff;border-radius:14px;padding:13px;box-shadow:0 4px 16px -10px rgba(13,27,42,.2)"><div style="font:700 11px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px;display:flex;align-items:center;gap:6px"><span class="ms" style="font-size:15px;color:#FF6B35">sticky_note_2</span>Mechanic notes</div><div style="font:400 12px/1.5 Inter,sans-serif;color:#445063">Front brake pads at 30%. Recommend replacement within next 2,000 km. Oil &amp; filter done.</div></div>
+    </div>
+    <div style="padding:12px 20px 24px;display:flex;gap:10px"><div style="flex:1;height:50px;border-radius:14px;background:#0D1B2A;display:flex;align-items:center;justify-content:center;gap:7px;font:700 14px Inter,sans-serif;color:#fff"><span class="ms" style="font-size:18px;color:#FF6B35">call</span>Contact shop</div><div style="width:50px;height:50px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px -10px rgba(13,27,42,.3)"><span class="ms" style="font-size:22px;color:#0D1B2A">chat_bubble</span></div></div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div style="position:absolute;left:2330px;top:1090px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Notifications Center</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#F4F6F8;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#0D1B2A;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="flex:1;overflow:hidden;padding:6px 20px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div style="font:800 24px Inter,sans-serif;color:#0D1B2A;letter-spacing:-0.02em">Notifications</div><span style="font:600 12px Inter,sans-serif;color:#FF6B35">Mark all read</span></div>
+      <!-- maintenance reminder card (featured) -->
+      <div style="background:#0D1B2A;border-radius:18px;padding:15px;margin-bottom:14px;position:relative;overflow:hidden">
+        <div style="display:flex;gap:12px;margin-bottom:12px"><div style="width:40px;height:40px;border-radius:11px;background:rgba(255,107,53,.16);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="ms fill" style="font-size:22px;color:#FF6B35">oil_barrel</span></div><div style="flex:1"><div style="font:700 14px Inter,sans-serif;color:#fff">Oil change due</div><div style="font:400 12px/1.45 Inter,sans-serif;color:#9aa7b4;margin-top:2px">Your Toyota Prado reached 5,000 km since last service.</div></div></div>
+        <div style="height:42px;border-radius:11px;background:#FF6B35;display:flex;align-items:center;justify-content:center;font:700 13px Inter,sans-serif;color:#fff">Schedule now</div>
+      </div>
+      <!-- regular items -->
+      <div style="background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;margin-bottom:10px;box-shadow:0 4px 16px -12px rgba(13,27,42,.25)"><div style="width:38px;height:38px;border-radius:11px;background:rgba(0,194,203,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="ms fill" style="font-size:20px;color:#00C2CB">check_circle</span></div><div style="flex:1"><div style="display:flex;justify-content:space-between"><span style="font:700 13px Inter,sans-serif;color:#0D1B2A">Vehicle ready</span><span style="font:400 11px Inter,sans-serif;color:#9aa7b4">2h</span></div><div style="font:400 12px/1.4 Inter,sans-serif;color:#6B7785;margin-top:2px">Your Honda Civic is ready for pickup.</div></div></div>
+      <div style="background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;margin-bottom:10px;box-shadow:0 4px 16px -12px rgba(13,27,42,.25)"><div style="width:38px;height:38px;border-radius:11px;background:rgba(255,107,53,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="ms fill" style="font-size:20px;color:#FF6B35">build</span></div><div style="flex:1"><div style="display:flex;justify-content:space-between"><span style="font:700 13px Inter,sans-serif;color:#0D1B2A">Status update</span><span style="font:400 11px Inter,sans-serif;color:#9aa7b4">5h</span></div><div style="font:400 12px/1.4 Inter,sans-serif;color:#6B7785;margin-top:2px">Land Cruiser is now In Progress.</div></div></div>
+      <div style="background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;margin-bottom:10px;box-shadow:0 4px 16px -12px rgba(13,27,42,.25)"><div style="width:38px;height:38px;border-radius:11px;background:rgba(245,166,35,.16);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="ms fill" style="font-size:20px;color:#F5A623">local_offer</span></div><div style="flex:1"><div style="display:flex;justify-content:space-between"><span style="font:700 13px Inter,sans-serif;color:#0D1B2A">Promo: 20% off</span><span style="font:400 11px Inter,sans-serif;color:#9aa7b4">1d</span></div><div style="font:400 12px/1.4 Inter,sans-serif;color:#6B7785;margin-top:2px">Save on any oil change booked this month.</div></div></div>
+      <div style="background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;box-shadow:0 4px 16px -12px rgba(13,27,42,.25)"><div style="width:38px;height:38px;border-radius:11px;background:rgba(229,72,77,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="ms fill" style="font-size:20px;color:#E5484D">warning</span></div><div style="flex:1"><div style="display:flex;justify-content:space-between"><span style="font:700 13px Inter,sans-serif;color:#0D1B2A">F-150 overdue</span><span style="font:400 11px Inter,sans-serif;color:#9aa7b4">3d</span></div><div style="font:400 12px/1.4 Inter,sans-serif;color:#6B7785;margin-top:2px">Brake inspection is overdue.</div></div></div>
+    </div>
+    <div style="height:78px;background:#fff;border-top:1px solid #e7ebef;display:flex;align-items:center;padding:0 14px">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">home</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Home</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">garage</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Garage</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">calendar_add_on</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Schedule</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">person</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div style="position:absolute;left:2780px;top:1090px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Profile · Preferences</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#F4F6F8;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#0D1B2A;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="flex:1;overflow:hidden;padding:6px 20px 0">
+      <div style="font:800 24px Inter,sans-serif;color:#0D1B2A;letter-spacing:-0.02em;margin-bottom:16px">Profile</div>
+      <div style="background:#fff;border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:18px;box-shadow:0 4px 16px -12px rgba(13,27,42,.25)"><div style="width:56px;height:56px;border-radius:50%;background:#0D1B2A;display:flex;align-items:center;justify-content:center;font:700 19px Inter,sans-serif;color:#fff">MR</div><div style="flex:1"><div style="font:700 17px Inter,sans-serif;color:#0D1B2A">Marcus Reyes</div><div style="font:400 12px Inter,sans-serif;color:#6B7785">marcus.reyes@email.com</div><span style="font:700 9px Inter,sans-serif;color:#FF6B35;background:rgba(255,107,53,.12);padding:3px 8px;border-radius:20px;display:inline-block;margin-top:5px">CUSTOMER</span></div><span class="ms" style="font-size:22px;color:#9aa7b4">chevron_right</span></div>
+      <div style="font:700 11px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Notification preferences</div>
+      <div style="background:#fff;border-radius:16px;padding:4px 16px;margin-bottom:18px;box-shadow:0 4px 16px -12px rgba(13,27,42,.25)">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #eef1f4"><span style="font:500 14px Inter,sans-serif;color:#0D1B2A;display:flex;align-items:center;gap:10px"><span class="ms" style="font-size:20px;color:#FF6B35">notifications</span>Maintenance reminders</span><span class="ms fill" style="font-size:34px;color:#00C2CB">toggle_on</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #eef1f4"><span style="font:500 14px Inter,sans-serif;color:#0D1B2A;display:flex;align-items:center;gap:10px"><span class="ms" style="font-size:20px;color:#FF6B35">update</span>Status updates</span><span class="ms fill" style="font-size:34px;color:#00C2CB">toggle_on</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 0"><span style="font:500 14px Inter,sans-serif;color:#0D1B2A;display:flex;align-items:center;gap:10px"><span class="ms" style="font-size:20px;color:#FF6B35">local_offer</span>Promotions</span><span class="ms" style="font-size:34px;color:#c3cad1">toggle_off</span></div>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:4px 16px;box-shadow:0 4px 16px -12px rgba(13,27,42,.25)">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #eef1f4"><span style="font:500 14px Inter,sans-serif;color:#0D1B2A;display:flex;align-items:center;gap:10px"><span class="ms" style="font-size:20px;color:#6B7785">history</span>Service history</span><span class="ms" style="font-size:20px;color:#c3cad1">chevron_right</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #eef1f4"><span style="font:500 14px Inter,sans-serif;color:#0D1B2A;display:flex;align-items:center;gap:10px"><span class="ms" style="font-size:20px;color:#6B7785">credit_card</span>Payment methods</span><span class="ms" style="font-size:20px;color:#c3cad1">chevron_right</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0"><span style="font:500 14px Inter,sans-serif;color:#E5484D;display:flex;align-items:center;gap:10px"><span class="ms" style="font-size:20px;color:#E5484D">logout</span>Log out</span></div>
+      </div>
+    </div>
+    <div style="height:78px;background:#fff;border-top:1px solid #e7ebef;display:flex;align-items:center;padding:0 14px">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">home</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Home</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">garage</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Garage</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">calendar_add_on</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Schedule</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms fill" style="font-size:24px;color:#FF6B35">person</span><span style="font:600 10px Inter,sans-serif;color:#FF6B35">Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOME · EMPTY GARAGE STATE -->
+<div style="position:absolute;left:3230px;top:1090px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Home · Empty garage</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#F4F6F8;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#0D1B2A;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="flex:1;overflow:hidden;padding:14px 20px 0;display:flex;flex-direction:column">
+      <!-- greeting -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div><div style="font:400 13px Inter,sans-serif;color:#6B7785">Welcome to PitStop</div><div style="font:800 22px Inter,sans-serif;color:#0D1B2A;letter-spacing:-0.02em">Marcus Reyes</div></div>
+        <div style="width:46px;height:46px;border-radius:50%;background:#0D1B2A;display:flex;align-items:center;justify-content:center;font:700 16px Inter,sans-serif;color:#fff">MR</div>
+      </div>
+      <!-- empty state -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0">
+        <div style="width:150px;height:150px;border-radius:34px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -16px rgba(13,27,42,.4);position:relative;margin-bottom:28px">
+          <span class="ms" style="font-size:74px;color:#cdd5dc">garage</span>
+          <div style="position:absolute;bottom:-10px;right:-10px;width:48px;height:48px;border-radius:50%;background:#FF6B35;display:flex;align-items:center;justify-content:center;border:4px solid #F4F6F8;box-shadow:0 8px 18px -6px rgba(255,107,53,.6)"><span class="ms" style="font-size:26px;color:#fff">add</span></div>
+        </div>
+        <div style="font:800 22px Inter,sans-serif;color:#0D1B2A;letter-spacing:-0.02em;margin-bottom:10px">Your garage is empty</div>
+        <div style="font:400 14px/1.6 Inter,sans-serif;color:#6B7785;padding:0 18px;margin-bottom:24px">Add your first vehicle to book appointments, track maintenance and get smart reminders.</div>
+        <div style="width:100%;height:56px;border-radius:16px;background:#FF6B35;display:flex;align-items:center;justify-content:center;gap:9px;font:700 16px Inter,sans-serif;color:#fff;box-shadow:0 12px 30px -8px rgba(255,107,53,.6)"><span class="ms" style="font-size:22px;color:#fff">directions_car</span>Add your first vehicle</div>
+        <div style="font:600 13px Inter,sans-serif;color:#6B7785;margin-top:16px;display:flex;align-items:center;gap:6px"><span class="ms" style="font-size:18px;color:#9aa7b4">help</span>How does PitStop work?</div>
+      </div>
+      <!-- helper hint pointing to garage tab -->
+      <div style="background:#0D1B2A;border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:11px;margin-bottom:14px">
+        <span class="ms fill" style="font-size:22px;color:#00C2CB">lightbulb</span>
+        <span style="flex:1;font:500 12px/1.4 Inter,sans-serif;color:#c7d0d9">Vehicles live under the <span style="color:#fff;font-weight:700">Garage</span> tab — tap it anytime to manage them.</span>
+      </div>
+    </div>
+    <!-- bottom nav -->
+    <div style="height:78px;background:#fff;border-top:1px solid #e7ebef;display:flex;align-items:center;padding:0 14px;box-shadow:0 -4px 20px -10px rgba(13,27,42,.15)">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms fill" style="font-size:24px;color:#FF6B35">home</span><span style="font:600 10px Inter,sans-serif;color:#FF6B35">Home</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative"><span class="ms" style="font-size:24px;color:#9aa7b4">garage</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Garage</span><div style="position:absolute;top:-2px;right:30px;width:9px;height:9px;border-radius:50%;background:#FF6B35;border:2px solid #fff"></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">calendar_add_on</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Schedule</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:24px;color:#9aa7b4">person</span><span style="font:500 10px Inter,sans-serif;color:#9aa7b4">Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD VEHICLE FORM -->
+<div style="position:absolute;left:3680px;top:1090px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Add Vehicle</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#F4F6F8;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#0D1B2A;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 20px 10px"><span class="ms" style="font-size:24px;color:#0D1B2A">close</span><span style="font:800 18px Inter,sans-serif;color:#0D1B2A;letter-spacing:-0.02em">Add vehicle</span><span style="font:600 13px Inter,sans-serif;color:#c3cad1">Save</span></div>
+    <div style="flex:1;overflow:hidden;padding:2px 20px 0">
+      <!-- photo + VIN scan -->
+      <div style="display:flex;gap:10px;margin-bottom:16px">
+        <div style="width:84px;height:84px;border-radius:14px;border:2px dashed #c3cad1;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex-shrink:0"><span class="ms" style="font-size:24px;color:#9aa7b4">add_a_photo</span><span style="font:500 9px Inter,sans-serif;color:#9aa7b4">Photo</span></div>
+        <div style="flex:1;border-radius:14px;background:#0D1B2A;padding:13px 14px;display:flex;flex-direction:column;justify-content:center"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span class="ms fill" style="font-size:20px;color:#FF6B35">qr_code_scanner</span><span style="font:700 13px Inter,sans-serif;color:#fff">Scan VIN to autofill</span></div><div style="font:400 11px/1.4 Inter,sans-serif;color:#9aa7b4">Point at the windshield or door jamb sticker.</div></div>
+      </div>
+
+      <!-- brand / model -->
+      <div style="display:flex;gap:10px;margin-bottom:11px">
+        <div style="flex:1"><div style="font:700 10px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px">Brand</div><div style="height:46px;border-radius:11px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:500 14px Inter,sans-serif;color:#0D1B2A">Toyota<span class="ms" style="font-size:18px;color:#9aa7b4">expand_more</span></div></div>
+        <div style="flex:1"><div style="font:700 10px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px">Model</div><div style="height:46px;border-radius:11px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;padding:0 12px;font:500 14px Inter,sans-serif;color:#0D1B2A">Land Cruiser</div></div>
+      </div>
+      <!-- year / mileage -->
+      <div style="display:flex;gap:10px;margin-bottom:11px">
+        <div style="flex:1"><div style="font:700 10px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px">Year</div><div style="height:46px;border-radius:11px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;padding:0 12px;font:500 14px 'JetBrains Mono',monospace;color:#0D1B2A">2021</div></div>
+        <div style="flex:1"><div style="font:700 10px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px">Mileage</div><div style="height:46px;border-radius:11px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:500 14px 'JetBrains Mono',monospace;color:#0D1B2A">68,420<span style="font:600 11px Inter,sans-serif;color:#9aa7b4">km</span></div></div>
+      </div>
+      <!-- engine -->
+      <div style="margin-bottom:11px"><div style="font:700 10px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px">Engine</div><div style="height:46px;border-radius:11px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;padding:0 12px;font:500 14px Inter,sans-serif;color:#0D1B2A">2.8L Turbo Diesel</div></div>
+      <!-- fuel / transmission -->
+      <div style="display:flex;gap:10px;margin-bottom:11px">
+        <div style="flex:1"><div style="font:700 10px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px">Fuel type</div><div style="height:46px;border-radius:11px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:500 14px Inter,sans-serif;color:#0D1B2A">Diesel<span class="ms" style="font-size:18px;color:#9aa7b4">expand_more</span></div></div>
+        <div style="flex:1"><div style="font:700 10px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px">Transmission</div><div style="height:46px;border-radius:11px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:500 14px Inter,sans-serif;color:#0D1B2A">Auto<span class="ms" style="font-size:18px;color:#9aa7b4">expand_more</span></div></div>
+      </div>
+      <!-- VIN -->
+      <div style="margin-bottom:11px"><div style="font:700 10px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px">VIN</div><div style="height:46px;border-radius:11px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:500 13px 'JetBrains Mono',monospace;color:#0D1B2A">JTEBH3FJ90X44712<span class="ms" style="font-size:18px;color:#FF6B35">qr_code_scanner</span></div></div>
+      <!-- plate / color -->
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><div style="font:700 10px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px">License plate</div><div style="height:46px;border-radius:11px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;padding:0 12px;font:500 14px 'JetBrains Mono',monospace;color:#0D1B2A">ABC-1234</div></div>
+        <div style="flex:1"><div style="font:700 10px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px">Color</div><div style="height:46px;border-radius:11px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;gap:8px;padding:0 12px;font:500 14px Inter,sans-serif;color:#0D1B2A"><span style="width:16px;height:16px;border-radius:50%;background:#c9ccce;border:1px solid #d6dde3"></span>Silver</div></div>
+      </div>
+    </div>
+    <div style="padding:12px 20px 24px;background:#F4F6F8;border-top:1px solid #e7ebef"><div style="height:54px;border-radius:16px;background:#FF6B35;display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px Inter,sans-serif;color:#fff;box-shadow:0 12px 30px -8px rgba(255,107,53,.5)"><span class="ms" style="font-size:20px;color:#fff">garage</span>Save vehicle</div></div>
+  </div>
+</div>
+
+<!-- VEHICLE ADDED · SUCCESS -->
+<div style="position:absolute;left:4130px;top:1090px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Vehicle Added · Success</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#0D1B2A;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="position:relative;z-index:5;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#fff;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+    <!-- decorative glow -->
+    <div style="position:absolute;top:120px;left:50%;transform:translateX(-50%);width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,203,.22),transparent 70%)"></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 32px;position:relative;z-index:2">
+      <div style="width:96px;height:96px;border-radius:50%;background:#00C2CB;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px -8px rgba(0,194,203,.6);margin-bottom:28px"><span class="ms fill" style="font-size:54px;color:#06343a">check</span></div>
+      <div style="font:800 26px Inter,sans-serif;color:#fff;letter-spacing:-0.02em;margin-bottom:10px">Vehicle added!</div>
+      <div style="font:400 14px/1.6 Inter,sans-serif;color:#9aa7b4;margin-bottom:28px">Your Toyota Land Cruiser is now in your garage and ready for its first service.</div>
+      <!-- mini summary card -->
+      <div style="width:100%;background:#16263A;border-radius:18px;padding:14px;display:flex;align-items:center;gap:13px;border:1px solid #25384c">
+        <div style="width:54px;height:54px;border-radius:12px;background:repeating-linear-gradient(135deg,#1b2e44,#1b2e44 7px,#22384f 7px,#22384f 14px);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="ms fill" style="font-size:28px;color:#FF6B35">directions_car</span></div>
+        <div style="flex:1;text-align:left"><div style="font:700 15px Inter,sans-serif;color:#fff">Land Cruiser Prado</div><div style="font:500 11px 'JetBrains Mono',monospace;color:#9aa7b4;margin-top:2px">2021 · ABC-1234</div></div>
+        <span style="font:700 9px Inter,sans-serif;color:#0e7a4f;background:rgba(31,184,122,.18);padding:5px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:4px"><span class="ms fill" style="font-size:12px;color:#1FB87A">check_circle</span>OK</span>
+      </div>
+    </div>
+    <div style="padding:0 32px 40px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:2">
+      <div style="height:56px;border-radius:16px;background:#FF6B35;display:flex;align-items:center;justify-content:center;gap:9px;font:700 16px Inter,sans-serif;color:#fff;box-shadow:0 12px 30px -8px rgba(255,107,53,.6)"><span class="ms" style="font-size:21px;color:#fff">calendar_add_on</span>Schedule first service</div>
+      <div style="height:56px;border-radius:16px;background:transparent;border:1.5px solid #2b3b4d;display:flex;align-items:center;justify-content:center;font:700 16px Inter,sans-serif;color:#c7d0d9">Go to my garage</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SECTION C: MECHANIC ===================== -->
+<div style="position:absolute;left:80px;top:1994px;font:700 20px Inter,sans-serif;color:#0D1B2A">Mechanic <span style="font:500 14px Inter,sans-serif;color:#6B7785">— more utilitarian, denser, function-first</span></div>
+
+<!-- MECHANIC DASHBOARD -->
+<div style="position:absolute;left:80px;top:2050px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Mechanic Dashboard</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#eceff2;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <!-- dark top bar -->
+    <div style="background:#0D1B2A;padding:0 0 16px">
+      <div style="height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#fff;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+      <div style="padding:4px 20px 0;display:flex;justify-content:space-between;align-items:center"><div><div style="font:400 12px Inter,sans-serif;color:#9aa7b4">Friday, Jul 2</div><div style="font:800 22px Inter,sans-serif;color:#fff;letter-spacing:-0.02em">Today's Bay</div></div><div style="width:42px;height:42px;border-radius:11px;background:#16263A;display:flex;align-items:center;justify-content:center"><span class="ms fill" style="font-size:22px;color:#FF6B35">engineering</span></div></div>
+      <!-- metrics -->
+      <div style="display:flex;gap:8px;padding:16px 20px 0">
+        <div style="flex:1;background:#16263A;border-radius:12px;padding:11px 12px"><div style="font:800 22px 'JetBrains Mono',monospace;color:#fff">8</div><div style="font:500 10px Inter,sans-serif;color:#9aa7b4">Total today</div></div>
+        <div style="flex:1;background:#16263A;border-radius:12px;padding:11px 12px"><div style="font:800 22px 'JetBrains Mono',monospace;color:#FF6B35">3</div><div style="font:500 10px Inter,sans-serif;color:#9aa7b4">In progress</div></div>
+        <div style="flex:1;background:#16263A;border-radius:12px;padding:11px 12px"><div style="font:800 22px 'JetBrains Mono',monospace;color:#00C2CB">2</div><div style="font:500 10px Inter,sans-serif;color:#9aa7b4">Completed</div></div>
+      </div>
+    </div>
+    <!-- filter tabs -->
+    <div style="display:flex;gap:8px;padding:14px 20px 10px;overflow:hidden"><span style="font:700 12px Inter,sans-serif;color:#fff;background:#FF6B35;padding:7px 14px;border-radius:9px">All</span><span style="font:600 12px Inter,sans-serif;color:#0D1B2A;background:#fff;padding:7px 14px;border-radius:9px">Pending</span><span style="font:600 12px Inter,sans-serif;color:#0D1B2A;background:#fff;padding:7px 14px;border-radius:9px">In Progress</span><span style="font:600 12px Inter,sans-serif;color:#0D1B2A;background:#fff;padding:7px 14px;border-radius:9px">Done</span></div>
+    <div style="flex:1;overflow:hidden;padding:4px 20px 0">
+      <!-- appt cards -->
+      <div style="background:#fff;border-radius:12px;padding:13px;margin-bottom:10px;border-left:4px solid #FF6B35;box-shadow:0 3px 12px -10px rgba(13,27,42,.3)"><div style="display:flex;justify-content:space-between;align-items:start"><div><div style="font:700 14px Inter,sans-serif;color:#0D1B2A">Marcus Reyes</div><div style="font:400 12px Inter,sans-serif;color:#6B7785;margin-top:1px">Toyota Land Cruiser · ABC-1234</div></div><span style="font:800 13px 'JetBrains Mono',monospace;color:#0D1B2A">9:30</span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font:600 11px Inter,sans-serif;color:#445063;background:#F4F6F8;padding:4px 9px;border-radius:7px">Oil Change</span><span style="font:700 10px Inter,sans-serif;color:#fff;background:#FF6B35;padding:4px 9px;border-radius:20px">IN PROGRESS</span></div></div>
+      <div style="background:#fff;border-radius:12px;padding:13px;margin-bottom:10px;border-left:4px solid #c3cad1;box-shadow:0 3px 12px -10px rgba(13,27,42,.3)"><div style="display:flex;justify-content:space-between;align-items:start"><div><div style="font:700 14px Inter,sans-serif;color:#0D1B2A">Diana Cho</div><div style="font:400 12px Inter,sans-serif;color:#6B7785;margin-top:1px">Honda Civic · HND-507</div></div><span style="font:800 13px 'JetBrains Mono',monospace;color:#0D1B2A">10:15</span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font:600 11px Inter,sans-serif;color:#445063;background:#F4F6F8;padding:4px 9px;border-radius:7px">Brakes</span><span style="font:700 10px Inter,sans-serif;color:#6B7785;background:#eef1f4;padding:4px 9px;border-radius:20px">PENDING</span></div></div>
+      <div style="background:#fff;border-radius:12px;padding:13px;margin-bottom:10px;border-left:4px solid #00C2CB;box-shadow:0 3px 12px -10px rgba(13,27,42,.3)"><div style="display:flex;justify-content:space-between;align-items:start"><div><div style="font:700 14px Inter,sans-serif;color:#0D1B2A">Sam Okoro</div><div style="font:400 12px Inter,sans-serif;color:#6B7785;margin-top:1px">Ford F-150 · TRK-882</div></div><span style="font:800 13px 'JetBrains Mono',monospace;color:#0D1B2A">11:00</span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font:600 11px Inter,sans-serif;color:#445063;background:#F4F6F8;padding:4px 9px;border-radius:7px">AC Recharge</span><span style="font:700 10px Inter,sans-serif;color:#06343a;background:#00C2CB;padding:4px 9px;border-radius:20px">COMPLETED</span></div></div>
+      <div style="background:#fff;border-radius:12px;padding:13px;border-left:4px solid #c3cad1;box-shadow:0 3px 12px -10px rgba(13,27,42,.3)"><div style="display:flex;justify-content:space-between;align-items:start"><div><div style="font:700 14px Inter,sans-serif;color:#0D1B2A">Priya Nair</div><div style="font:400 12px Inter,sans-serif;color:#6B7785;margin-top:1px">Mazda CX-5 · MZD-211</div></div><span style="font:800 13px 'JetBrains Mono',monospace;color:#0D1B2A">1:30</span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font:600 11px Inter,sans-serif;color:#445063;background:#F4F6F8;padding:4px 9px;border-radius:7px">Tire Rotation</span><span style="font:700 10px Inter,sans-serif;color:#6B7785;background:#eef1f4;padding:4px 9px;border-radius:20px">PENDING</span></div></div>
+    </div>
+    <div style="height:72px;background:#0D1B2A;display:flex;align-items:center;padding:0 14px">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms fill" style="font-size:23px;color:#FF6B35">dashboard</span><span style="font:600 10px Inter,sans-serif;color:#FF6B35">Bay</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:23px;color:#7e8b99">event_note</span><span style="font:500 10px Inter,sans-serif;color:#7e8b99">Schedule</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:23px;color:#7e8b99">history</span><span style="font:500 10px Inter,sans-serif;color:#7e8b99">History</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><span class="ms" style="font-size:23px;color:#7e8b99">person</span><span style="font:500 10px Inter,sans-serif;color:#7e8b99">Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MECHANIC APPOINTMENT MANAGEMENT -->
+<div style="position:absolute;left:530px;top:2050px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;font:600 11px Inter,sans-serif;color:#5a6675;letter-spacing:0.05em;text-transform:uppercase">Appointment Management · Mechanic</div>
+  <div style="position:relative;height:844px;border-radius:46px;overflow:hidden;background:#eceff2;box-shadow:0 24px 60px -14px rgba(13,27,42,.45);display:flex;flex-direction:column">
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0D1B2A;border-radius:14px;z-index:10"></div>
+    <div style="background:#0D1B2A;padding:0 0 14px">
+      <div style="height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;color:#fff;font:600 14px Inter,sans-serif"><span>9:41</span><span style="display:flex;gap:7px;align-items:center;font-size:18px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms fill">battery_full</span></span></div>
+      <div style="padding:2px 20px 0;display:flex;align-items:center;gap:12px"><span class="ms" style="font-size:24px;color:#fff">arrow_back</span><div><div style="font:700 16px Inter,sans-serif;color:#fff">Marcus Reyes</div><div style="font:400 12px 'JetBrains Mono',monospace;color:#9aa7b4">Land Cruiser · ABC-1234 · 9:30 AM</div></div></div>
+    </div>
+    <div style="flex:1;overflow:hidden;padding:14px 18px 0">
+      <!-- status selector -->
+      <div style="font:700 11px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Status</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+        <span style="font:600 11px Inter,sans-serif;color:#9aa7b4;background:#fff;padding:6px 11px;border-radius:8px">Scheduled</span>
+        <span style="font:600 11px Inter,sans-serif;color:#9aa7b4;background:#fff;padding:6px 11px;border-radius:8px">Received</span>
+        <span style="font:600 11px Inter,sans-serif;color:#9aa7b4;background:#fff;padding:6px 11px;border-radius:8px">Diagnosing</span>
+        <span style="font:700 11px Inter,sans-serif;color:#fff;background:#FF6B35;padding:6px 11px;border-radius:8px">In Repair</span>
+        <span style="font:600 11px Inter,sans-serif;color:#9aa7b4;background:#fff;padding:6px 11px;border-radius:8px">Ready</span>
+        <span style="font:600 11px Inter,sans-serif;color:#9aa7b4;background:#fff;padding:6px 11px;border-radius:8px">Completed</span>
+      </div>
+      <!-- service record: date + mileage -->
+      <div style="font:700 11px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Service record</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <div style="flex:1"><div style="height:48px;border-radius:10px;background:#fff;display:flex;align-items:center;gap:9px;padding:0 12px"><span class="ms" style="font-size:19px;color:#FF6B35">event</span><div><div style="font:500 9px Inter,sans-serif;color:#9aa7b4;text-transform:uppercase;letter-spacing:0.04em">Service date</div><div style="font:700 13px Inter,sans-serif;color:#0D1B2A">Jul 2, 2026</div></div></div></div>
+        <div style="flex:1"><div style="height:48px;border-radius:10px;background:#fff;display:flex;align-items:center;gap:9px;padding:0 12px"><span class="ms" style="font-size:19px;color:#FF6B35">speed</span><div style="flex:1"><div style="font:500 9px Inter,sans-serif;color:#9aa7b4;text-transform:uppercase;letter-spacing:0.04em">Odometer (km)</div><div style="display:flex;align-items:baseline;gap:4px"><span style="font:700 13px 'JetBrains Mono',monospace;color:#0D1B2A">68,420</span><span class="ms" style="font-size:15px;color:#c3cad1;margin-left:auto">edit</span></div></div></div></div>
+      </div>
+      <!-- services performed -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font:700 11px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em">Services performed</span><span class="ms" style="font-size:20px;color:#FF6B35">add_circle</span></div>
+      <div style="background:#fff;border-radius:10px;padding:11px 13px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center"><span style="font:500 13px Inter,sans-serif;color:#0D1B2A">Oil &amp; filter change</span><span class="ms" style="font-size:18px;color:#c3cad1">close</span></div>
+      <div style="background:#fff;border-radius:10px;padding:11px 13px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center"><span style="font:500 13px Inter,sans-serif;color:#0D1B2A">Multi-point inspection</span><span class="ms" style="font-size:18px;color:#c3cad1">close</span></div>
+      <!-- cost -->
+      <div style="font:700 11px Inter,sans-serif;color:#6B7785;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Cost breakdown</div>
+      <div style="background:#fff;border-radius:12px;padding:13px 14px">
+        <div style="font:600 10px Inter,sans-serif;color:#9aa7b4;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px">Labor</div>
+        <div style="display:flex;justify-content:space-between;font:500 13px Inter,sans-serif;color:#0D1B2A;padding:3px 0"><span>Oil service labor</span><span style="font-family:'JetBrains Mono',monospace">$45.00</span></div>
+        <div style="display:flex;justify-content:space-between;font:500 13px Inter,sans-serif;color:#0D1B2A;padding:3px 0"><span>Inspection</span><span style="font-family:'JetBrains Mono',monospace">$30.00</span></div>
+        <div style="height:1px;background:#eef1f4;margin:8px 0"></div>
+        <div style="font:600 10px Inter,sans-serif;color:#9aa7b4;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px">Parts</div>
+        <div style="display:flex;justify-content:space-between;font:500 13px Inter,sans-serif;color:#0D1B2A;padding:3px 0"><span>Synthetic oil ×6</span><span style="font-family:'JetBrains Mono',monospace">$108.00</span></div>
+        <div style="display:flex;justify-content:space-between;font:500 13px Inter,sans-serif;color:#0D1B2A;padding:3px 0"><span>Oil filter ×1</span><span style="font-family:'JetBrains Mono',monospace">$18.00</span></div>
+        <div style="display:flex;align-items:center;gap:6px;font:600 12px Inter,sans-serif;color:#FF6B35;padding:6px 0"><span class="ms" style="font-size:16px">add</span>Add line</div>
+        <div style="height:1px;background:#0D1B2A;opacity:.1;margin:6px 0"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px"><span style="font:700 15px Inter,sans-serif;color:#0D1B2A">Total</span><span style="font:800 19px 'JetBrains Mono',monospace;color:#0D1B2A">$201.00</span></div>
+      </div>
+    </div>
+    <div style="padding:12px 18px 24px"><div style="height:54px;border-radius:14px;background:#FF6B35;display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px Inter,sans-serif;color:#fff;box-shadow:0 12px 30px -8px rgba(255,107,53,.5)"><span class="ms fill" style="font-size:20px">send</span>Save &amp; notify customer</div></div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
